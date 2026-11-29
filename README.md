@@ -16,7 +16,7 @@ Sitio oficial: https://frank-abanto.pages.dev/
 <br>
 
 <a href="https://frank-abanto.pages.dev/">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&amp;weight=700&amp;size=24&amp;duration=2600&amp;pause=900&amp;color=22D3EE&amp;center=true&amp;vCenter=true&amp;width=900&amp;lines=Frank+Abanto+%E2%80%94+Dev+%26+Tech;Desarrollador+Web+%26+Automatizaciones;Webs+y+automatizaciones+que+resuelven+problemas+reales;Construyo%2C+aprendo+y+lo+comparto." alt="Frank Abanto — Desarrollador Web y Automatizaciones">
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&amp;weight=700&amp;size=24&amp;duration=2600&amp;pause=900&amp;color=22D3EE&amp;center=true&amp;vCenter=true&amp;width=760&amp;lines=Frank+Abanto+%E2%80%94+Dev+%26+Tech;Desarrollador+Web+%26+Automatizaciones;Webs+y+automatizaciones+para+problemas+reales;Construyo%2C+aprendo+y+lo+comparto." alt="Frank Abanto — Desarrollador Web y Automatizaciones">
 </a>
 
 <br>
@@ -49,77 +49,77 @@ Sitio oficial: https://frank-abanto.pages.dev/
 <tr>
 <td width="33%" align="center" valign="top">
   <a href="https://frank-abanto.pages.dev/">
-    <img src="assets/projects/frank-abanto.webp" width="600" height="375" loading="lazy" alt="Portafolio">
+    <img src="assets/projects/frank-abanto.webp" width="600" alt="Portafolio">
   </a>
   <br>
   <strong>Portafolio</strong>
   <br>
-  <sub>Portafolio de un solo archivo: titular bordado con canvas y WebGL, y proyectos leídos de GitHub.</sub>
+  <sub>Portafolio oficial con titular en canvas/WebGL y proyectos desde GitHub.</sub>
   <br><br>
-  <a href="https://github.com/FrankUsqAbant/frank-abanto"><img src="https://img.shields.io/badge/C%C3%B3digo-0B1220?style=for-the-badge&logo=github&logoColor=22D3EE" alt="Código"></a>
-  <a href="https://frank-abanto.pages.dev/"><img src="https://img.shields.io/badge/Web-22D3EE?style=for-the-badge&logoColor=0B1220" alt="Web"></a>
+  <a href="https://github.com/FrankUsqAbant/frank-abanto"><img src="https://img.shields.io/badge/C%C3%B3digo-0B1220?style=flat&logo=github&logoColor=22D3EE" alt="Código"></a>
+  <a href="https://frank-abanto.pages.dev/"><img src="https://img.shields.io/badge/Web-22D3EE?style=flat&logoColor=0B1220" alt="Web"></a>
 </td>
 <td width="33%" align="center" valign="top">
   <a href="https://concepto-un-dia.pages.dev">
-    <img src="assets/projects/concepto-un-dia.webp" width="600" height="375" loading="lazy" alt="Concepto Un Día, proyecto demo">
+    <img src="assets/projects/concepto-un-dia.webp" width="600" alt="Concepto Un Día, proyecto demo">
   </a>
   <br>
   <strong>Concepto Un Día</strong>
   <br>
-  <sub>Concepto Un día — cielo WebGL interactivo: arrastra el sol y cambia el momento del día · Proyecto demo</sub>
+  <sub>Concepto Un día — cielo WebGL interactivo: arrastra el sol y… · Proyecto demo</sub>
   <br><br>
-  <a href="https://github.com/FrankUsqAbant/concepto-un-dia"><img src="https://img.shields.io/badge/C%C3%B3digo-0B1220?style=for-the-badge&logo=github&logoColor=22D3EE" alt="Código"></a>
-  <a href="https://concepto-un-dia.pages.dev"><img src="https://img.shields.io/badge/Web-22D3EE?style=for-the-badge&logoColor=0B1220" alt="Web"></a>
+  <a href="https://github.com/FrankUsqAbant/concepto-un-dia"><img src="https://img.shields.io/badge/C%C3%B3digo-0B1220?style=flat&logo=github&logoColor=22D3EE" alt="Código"></a>
+  <a href="https://concepto-un-dia.pages.dev"><img src="https://img.shields.io/badge/Web-22D3EE?style=flat&logoColor=0B1220" alt="Web"></a>
 </td>
 <td width="33%" align="center" valign="top">
   <a href="https://hostal-aguilar.pages.dev">
-    <img src="assets/projects/hostal-aguilar.webp" width="600" height="375" loading="lazy" alt="Hostal Aguilar, proyecto demo">
+    <img src="assets/projects/hostal-aguilar.webp" width="600" alt="Hostal Aguilar, proyecto demo">
   </a>
   <br>
   <strong>Hostal Aguilar</strong>
   <br>
-  <sub>Hostal Aguilar (Cajamarca): web con concepto &#x27;la luz encendida&#x27;, reservas por WhatsApp y panel con Supabase · Proyecto demo</sub>
+  <sub>Hostal Aguilar (Cajamarca): web con concepto &#x27;la luz… · Proyecto demo</sub>
   <br><br>
-  <a href="https://github.com/FrankUsqAbant/hostal-aguilar"><img src="https://img.shields.io/badge/C%C3%B3digo-0B1220?style=for-the-badge&logo=github&logoColor=22D3EE" alt="Código"></a>
-  <a href="https://hostal-aguilar.pages.dev"><img src="https://img.shields.io/badge/Web-22D3EE?style=for-the-badge&logoColor=0B1220" alt="Web"></a>
+  <a href="https://github.com/FrankUsqAbant/hostal-aguilar"><img src="https://img.shields.io/badge/C%C3%B3digo-0B1220?style=flat&logo=github&logoColor=22D3EE" alt="Código"></a>
+  <a href="https://hostal-aguilar.pages.dev"><img src="https://img.shields.io/badge/Web-22D3EE?style=flat&logoColor=0B1220" alt="Web"></a>
 </td>
 </tr>
 <tr>
 <td width="33%" align="center" valign="top">
   <a href="https://jireh-pasteleria.pages.dev">
-    <img src="assets/projects/jireh-pasteleria.webp" width="600" height="375" loading="lazy" alt="JIRÉH Pastelería, proyecto demo">
+    <img src="assets/projects/jireh-pasteleria.webp" width="600" alt="JIRÉH Pastelería, proyecto demo">
   </a>
   <br>
   <strong>JIRÉH Pastelería</strong>
   <br>
-  <sub>JIRÉH Panadería y Pastelería (Cajamarca): catálogo de tortas, &#x27;Arma tu torta&#x27; en vivo y pedidos por WhatsApp · Proyecto demo</sub>
+  <sub>JIRÉH Panadería y Pastelería (Cajamarca): catálogo de tortas… · Proyecto demo</sub>
   <br><br>
-  <a href="https://github.com/FrankUsqAbant/jireh-pasteleria"><img src="https://img.shields.io/badge/C%C3%B3digo-0B1220?style=for-the-badge&logo=github&logoColor=22D3EE" alt="Código"></a>
-  <a href="https://jireh-pasteleria.pages.dev"><img src="https://img.shields.io/badge/Web-22D3EE?style=for-the-badge&logoColor=0B1220" alt="Web"></a>
+  <a href="https://github.com/FrankUsqAbant/jireh-pasteleria"><img src="https://img.shields.io/badge/C%C3%B3digo-0B1220?style=flat&logo=github&logoColor=22D3EE" alt="Código"></a>
+  <a href="https://jireh-pasteleria.pages.dev"><img src="https://img.shields.io/badge/Web-22D3EE?style=flat&logoColor=0B1220" alt="Web"></a>
 </td>
 <td width="33%" align="center" valign="top">
   <a href="https://frankusqabant.github.io/starter-project-eleventy/">
-    <img src="https://raw.githubusercontent.com/FrankUsqAbant/starter-project-eleventy/main/docs/preview.webp" width="600" height="375" loading="lazy" alt="Starter Eleventy, proyecto demo">
+    <img src="https://raw.githubusercontent.com/FrankUsqAbant/starter-project-eleventy/main/docs/preview.webp" width="600" alt="Starter Eleventy, proyecto demo">
   </a>
   <br>
   <strong>Starter Eleventy</strong>
   <br>
-  <sub>Eleventy Starter — plantilla base para sitios estáticos rápidos con 11ty, Markdown, Nunjucks y modo oscuro · Proyecto de práctica</sub>
+  <sub>Eleventy Starter — plantilla base para sitios estáticos rápidos con 11ty…</sub>
   <br><br>
-  <a href="https://github.com/FrankUsqAbant/starter-project-eleventy"><img src="https://img.shields.io/badge/C%C3%B3digo-0B1220?style=for-the-badge&logo=github&logoColor=22D3EE" alt="Código"></a>
-  <a href="https://frankusqabant.github.io/starter-project-eleventy/"><img src="https://img.shields.io/badge/Web-22D3EE?style=for-the-badge&logoColor=0B1220" alt="Web"></a>
+  <a href="https://github.com/FrankUsqAbant/starter-project-eleventy"><img src="https://img.shields.io/badge/C%C3%B3digo-0B1220?style=flat&logo=github&logoColor=22D3EE" alt="Código"></a>
+  <a href="https://frankusqabant.github.io/starter-project-eleventy/"><img src="https://img.shields.io/badge/Web-22D3EE?style=flat&logoColor=0B1220" alt="Web"></a>
 </td>
 <td width="33%" align="center" valign="top">
   <a href="https://frankusqabant.github.io/vertice-moda/">
-    <img src="assets/projects/vertice-moda.webp" width="600" height="375" loading="lazy" alt="Vértice Moda, proyecto demo">
+    <img src="assets/projects/vertice-moda.webp" width="600" alt="Vértice Moda, proyecto demo">
   </a>
   <br>
   <strong>Vértice Moda</strong>
   <br>
-  <sub>VÉRTICE Moda — sitio web editorial de sastrería masculina contemporánea en tema oscuro con HTML/CSS vanilla · Proyecto demo</sub>
+  <sub>VÉRTICE Moda — sitio web editorial de sastrería masculina contemporánea en tema…</sub>
   <br><br>
-  <a href="https://github.com/FrankUsqAbant/vertice-moda"><img src="https://img.shields.io/badge/C%C3%B3digo-0B1220?style=for-the-badge&logo=github&logoColor=22D3EE" alt="Código"></a>
-  <a href="https://frankusqabant.github.io/vertice-moda/"><img src="https://img.shields.io/badge/Web-22D3EE?style=for-the-badge&logoColor=0B1220" alt="Web"></a>
+  <a href="https://github.com/FrankUsqAbant/vertice-moda"><img src="https://img.shields.io/badge/C%C3%B3digo-0B1220?style=flat&logo=github&logoColor=22D3EE" alt="Código"></a>
+  <a href="https://frankusqabant.github.io/vertice-moda/"><img src="https://img.shields.io/badge/Web-22D3EE?style=flat&logoColor=0B1220" alt="Web"></a>
 </td>
 </tr>
 </table>
@@ -131,7 +131,7 @@ Sitio oficial: https://frank-abanto.pages.dev/
 
 <div align="center">
 
-<table border="1" cellpadding="14" bgcolor="#0B1220">
+<table>
   <thead>
     <tr>
       <th colspan="2" align="left"><code>frank@cajamarca:~$ cat tech-stack.yaml</code></th>
@@ -140,29 +140,29 @@ Sitio oficial: https://frank-abanto.pages.dev/
   <tbody>
     <tr>
       <td width="50%" valign="top"><code>├─ lenguajes:</code><br><br>
-        <img src="https://skillicons.dev/icons?i=html,css,js,ts,python" alt="HTML, CSS, JavaScript, TypeScript y Python"><br>
-        <sub><code>HTML · CSS · JavaScript · TypeScript · Python</code></sub>
+        <img src="https://skillicons.dev/icons?i=html,css,js,ts,python&amp;perline=5" width="260" alt="HTML, CSS, JavaScript, TypeScript y Python"><br>
+        <sub><code>HTML · CSS · JS · TS · Python</code></sub>
       </td>
       <td width="50%" valign="top"><code>├─ frontend:</code><br><br>
-        <img src="https://skillicons.dev/icons?i=react,vite,tailwind,nextjs,astro,figma" alt="React, Vite, Tailwind CSS, Next.js, Astro y Figma"><br>
-        <sub><code>React · Vite · Tailwind CSS · Next.js · Astro · Figma</code></sub>
+        <img src="https://skillicons.dev/icons?i=react,vite,tailwind,nextjs,astro,figma&amp;perline=6" width="310" alt="React, Vite, Tailwind CSS, Next.js, Astro y Figma"><br>
+        <sub><code>React · Vite · Tailwind · Next.js · Astro · Figma</code></sub>
       </td>
     </tr>
     <tr>
-      <td valign="top"><code>├─ backend_y_datos:</code><br><br>
-        <img src="https://skillicons.dev/icons?i=nodejs,supabase,postgres,sqlite" alt="Node.js, Supabase, PostgreSQL y SQLite"><br>
+      <td valign="top"><code>├─ backend:</code><br><br>
+        <img src="https://skillicons.dev/icons?i=nodejs,supabase,postgres,sqlite&amp;perline=4" width="210" alt="Node.js, Supabase, PostgreSQL y SQLite"><br>
         <sub><code>Node.js · Supabase · PostgreSQL · SQLite</code></sub>
       </td>
-      <td valign="top"><code>╰─ cloud_y_herramientas:</code><br><br>
-        <img src="https://skillicons.dev/icons?i=git,githubactions,linux,cloudflare,vercel" alt="Git, GitHub Actions, Linux, Cloudflare y Vercel"><br>
-        <sub><code>Git · GitHub Actions · Linux · Cloudflare · Vercel</code></sub>
+      <td valign="top"><code>╰─ cloud_y_ops:</code><br><br>
+        <img src="https://skillicons.dev/icons?i=git,githubactions,linux,cloudflare,vercel&amp;perline=5" width="260" alt="Git, GitHub Actions, Linux, Cloudflare y Vercel"><br>
+        <sub><code>Git · Actions · Linux · Cloudflare · Vercel</code></sub>
       </td>
     </tr>
   </tbody>
   <tfoot>
     <tr>
       <td colspan="2">
-        <code>ia_y_automatizaciones: n8n · API Gemini&nbsp;&nbsp;·&nbsp;&nbsp;también: Render · CSS Modules</code><br>
+        <code>ia_y_auto: n8n · API Gemini · Render · CSS Modules</code><br>
         <code>status: construyendo webs y automatizaciones</code>
       </td>
     </tr>
@@ -179,19 +179,19 @@ Sitio oficial: https://frank-abanto.pages.dev/
 
 <a href="https://frank-abanto.pages.dev/">
   <img src="https://img.shields.io/badge/Portafolio-22D3EE?style=for-the-badge&logo=cloudflarepages&logoColor=0B1220" alt="Portafolio">
-</a>&nbsp;&nbsp;
+</a>
 <a href="https://frankusqabant.github.io/">
   <img src="https://img.shields.io/badge/Contacto-0B1220?style=for-the-badge&logo=maildotru&logoColor=22D3EE" alt="Tarjeta digital y contacto">
-</a>&nbsp;&nbsp;
+</a>
 <a href="https://www.linkedin.com/in/frankabanto">
   <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn">
-</a>&nbsp;&nbsp;
+</a>
 <a href="https://www.instagram.com/abanto.dev">
   <img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram">
-</a>&nbsp;&nbsp;
+</a>
 <a href="https://www.youtube.com/@abantofrank12">
   <img src="https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="YouTube">
-</a>&nbsp;&nbsp;
+</a>
 <a href="https://x.com/FrankUsqAbanto">
   <img src="https://img.shields.io/badge/X-0B1220?style=for-the-badge&logo=x&logoColor=22D3EE" alt="X">
 </a>

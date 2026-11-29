@@ -77,9 +77,9 @@ DEMO_HINTS = (
 
 BADGE_CODE = (
     "https://img.shields.io/badge/C%C3%B3digo-0B1220"
-    "?style=for-the-badge&logo=github&logoColor=22D3EE"
+    "?style=flat&logo=github&logoColor=22D3EE"
 )
-BADGE_WEB = "https://img.shields.io/badge/Web-22D3EE?style=for-the-badge&logoColor=0B1220"
+BADGE_WEB = "https://img.shields.io/badge/Web-22D3EE?style=flat&logoColor=0B1220"
 
 
 def token() -> str:
@@ -260,17 +260,27 @@ def display_title(repo: dict) -> str:
     return name.replace("-", " ").replace("_", " ").title()
 
 
+def truncate_text(text: str, limit: int = 82) -> str:
+    text = " ".join(text.split())
+    if len(text) <= limit:
+        return text
+    cut = text[: limit - 1].rsplit(" ", 1)[0].rstrip(".,;:·- ")
+    return cut + "…"
+
+
 def card_description(repo: dict) -> str:
     name = repo["name"]
     text = (repo.get("description") or "").strip()
     if name == "frank-abanto":
-        return "Portafolio de un solo archivo: titular bordado con canvas y WebGL, y proyectos leídos de GitHub."
+        return "Portafolio oficial con titular en canvas/WebGL y proyectos desde GitHub."
     if not text:
         text = display_title(repo)
     low = text.lower()
-    if not any(hint in low for hint in DEMO_HINTS):
-        text = text.rstrip(".") + " · Proyecto demo"
-    return text
+    has_demo = any(hint in low for hint in DEMO_HINTS)
+    if has_demo:
+        return truncate_text(text, 82)
+    base = truncate_text(text.rstrip("."), 64)
+    return f"{base} · Proyecto demo"
 
 
 def thumbnail(repo: dict) -> str | None:
@@ -319,7 +329,7 @@ def render_card(repo: dict) -> str:
         )
     return f"""<td width="33%" align="center" valign="top">
   <a href="{html.escape(link)}">
-    <img src="{html.escape(thumb)}" width="600" height="375" loading="lazy" alt="{alt}">
+    <img src="{html.escape(thumb)}" width="600" alt="{alt}">
   </a>
   <br>
   <strong>{html.escape(title)}</strong>
