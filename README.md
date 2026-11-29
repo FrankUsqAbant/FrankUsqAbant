@@ -46,7 +46,7 @@ Sitio oficial: https://frank-abanto.pages.dev/
 <!-- Para que un repo nuevo salga aquí: agrégale el topic `portfolio` (o `featured`). -->
 <!-- PROJECTS:START -->
 <p align="center">
-  <a href="https://frank-abanto.pages.dev/"><img src="assets/cards/frank-abanto.svg" width="272" alt="Portafolio"></a>
+  <a href="https://frank-abanto.pages.dev/"><img src="assets/cards/frank-abanto.svg" width="272" alt="Sitio Web"></a>
   <a href="https://concepto-un-dia.pages.dev"><img src="assets/cards/concepto-un-dia.svg" width="272" alt="Concepto Un Día, proyecto demo"></a>
   <a href="https://hostal-aguilar.pages.dev"><img src="assets/cards/hostal-aguilar.svg" width="272" alt="Hostal Aguilar, proyecto demo"></a>
   <a href="https://jireh-pasteleria.pages.dev"><img src="assets/cards/jireh-pasteleria.svg" width="272" alt="JIRÉH Pastelería, proyecto demo"></a>
@@ -54,7 +54,7 @@ Sitio oficial: https://frank-abanto.pages.dev/
   <a href="https://frankusqabant.github.io/vertice-moda/"><img src="assets/cards/vertice-moda.svg" width="272" alt="Vértice Moda, proyecto demo"></a>
 </p>
 <p align="center">
-  <sub>Código en GitHub: <a href="https://github.com/FrankUsqAbant/frank-abanto">Portafolio</a> · <a href="https://github.com/FrankUsqAbant/concepto-un-dia">Concepto Un Día</a> · <a href="https://github.com/FrankUsqAbant/hostal-aguilar">Hostal Aguilar</a> · <a href="https://github.com/FrankUsqAbant/jireh-pasteleria">JIRÉH Pastelería</a> · <a href="https://github.com/FrankUsqAbant/starter-project-eleventy">Starter Eleventy</a> · <a href="https://github.com/FrankUsqAbant/vertice-moda">Vértice Moda</a></sub>
+  <sub>Código en GitHub: <a href="https://github.com/FrankUsqAbant/frank-abanto">Sitio Web</a> · <a href="https://github.com/FrankUsqAbant/concepto-un-dia">Concepto Un Día</a> · <a href="https://github.com/FrankUsqAbant/hostal-aguilar">Hostal Aguilar</a> · <a href="https://github.com/FrankUsqAbant/jireh-pasteleria">JIRÉH Pastelería</a> · <a href="https://github.com/FrankUsqAbant/starter-project-eleventy">Starter Eleventy</a> · <a href="https://github.com/FrankUsqAbant/vertice-moda">Vértice Moda</a></sub>
 </p>
 <!-- PROJECTS:END -->
 
@@ -111,7 +111,7 @@ Sitio oficial: https://frank-abanto.pages.dev/
 <div align="center">
 
 <a href="https://frank-abanto.pages.dev/">
-  <img src="https://img.shields.io/badge/Portafolio-22D3EE?style=for-the-badge&logo=cloudflarepages&logoColor=0B1220" alt="Portafolio">
+  <img src="https://img.shields.io/badge/Sitio%20Web-22D3EE?style=for-the-badge&logo=cloudflarepages&logoColor=0B1220" alt="Sitio Web">
 </a>
 <a href="https://frankusqabant.github.io/">
   <img src="https://img.shields.io/badge/Contacto-0B1220?style=for-the-badge&logo=maildotru&logoColor=22D3EE" alt="Tarjeta digital y contacto">

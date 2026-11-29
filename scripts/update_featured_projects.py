@@ -50,7 +50,7 @@ PINNED = ("frank-abanto",)
 
 # Friendly titles for known repos; new repos fall back to a prettified name.
 TITLES = {
-    "frank-abanto": "Portafolio",
+    "frank-abanto": "Sitio Web",
     "chavez-originals": "Chavez Originals",
     "jireh-pasteleria": "JIRÉH Pastelería",
     "hostal-aguilar": "Hostal Aguilar",
@@ -329,7 +329,7 @@ def display_title(repo: dict) -> str:
 def clean_description(repo: dict) -> str:
     name = repo["name"]
     if name == "frank-abanto":
-        return "Portafolio oficial con titular en canvas/WebGL y proyectos desde GitHub."
+        return "Sitio web oficial con titular en canvas/WebGL y proyectos desde GitHub."
     text = " ".join((repo.get("description") or "").split()).strip()
     if not text:
         return f"{display_title(repo)} · Proyecto demo"
