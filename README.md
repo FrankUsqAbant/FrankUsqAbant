@@ -45,84 +45,17 @@ Sitio oficial: https://frank-abanto.pages.dev/
 
 <!-- Para que un repo nuevo salga aquí: agrégale el topic `portfolio` (o `featured`). -->
 <!-- PROJECTS:START -->
-<table>
-<tr>
-<td width="33%" align="center" valign="top">
-  <a href="https://frank-abanto.pages.dev/">
-    <img src="assets/projects/frank-abanto.webp" width="600" alt="Portafolio">
-  </a>
-  <br>
-  <strong>Portafolio</strong>
-  <br>
-  <sub>Portafolio oficial con titular en canvas/WebGL y proyectos desde GitHub.</sub>
-  <br><br>
-  <a href="https://github.com/FrankUsqAbant/frank-abanto"><img src="https://img.shields.io/badge/C%C3%B3digo-0B1220?style=flat&logo=github&logoColor=22D3EE" alt="Código"></a>
-  <a href="https://frank-abanto.pages.dev/"><img src="https://img.shields.io/badge/Web-22D3EE?style=flat&logoColor=0B1220" alt="Web"></a>
-</td>
-<td width="33%" align="center" valign="top">
-  <a href="https://concepto-un-dia.pages.dev">
-    <img src="assets/projects/concepto-un-dia.webp" width="600" alt="Concepto Un Día, proyecto demo">
-  </a>
-  <br>
-  <strong>Concepto Un Día</strong>
-  <br>
-  <sub>Concepto Un día — cielo WebGL interactivo: arrastra el sol y… · Proyecto demo</sub>
-  <br><br>
-  <a href="https://github.com/FrankUsqAbant/concepto-un-dia"><img src="https://img.shields.io/badge/C%C3%B3digo-0B1220?style=flat&logo=github&logoColor=22D3EE" alt="Código"></a>
-  <a href="https://concepto-un-dia.pages.dev"><img src="https://img.shields.io/badge/Web-22D3EE?style=flat&logoColor=0B1220" alt="Web"></a>
-</td>
-<td width="33%" align="center" valign="top">
-  <a href="https://hostal-aguilar.pages.dev">
-    <img src="assets/projects/hostal-aguilar.webp" width="600" alt="Hostal Aguilar, proyecto demo">
-  </a>
-  <br>
-  <strong>Hostal Aguilar</strong>
-  <br>
-  <sub>Hostal Aguilar (Cajamarca): web con concepto &#x27;la luz… · Proyecto demo</sub>
-  <br><br>
-  <a href="https://github.com/FrankUsqAbant/hostal-aguilar"><img src="https://img.shields.io/badge/C%C3%B3digo-0B1220?style=flat&logo=github&logoColor=22D3EE" alt="Código"></a>
-  <a href="https://hostal-aguilar.pages.dev"><img src="https://img.shields.io/badge/Web-22D3EE?style=flat&logoColor=0B1220" alt="Web"></a>
-</td>
-</tr>
-<tr>
-<td width="33%" align="center" valign="top">
-  <a href="https://jireh-pasteleria.pages.dev">
-    <img src="assets/projects/jireh-pasteleria.webp" width="600" alt="JIRÉH Pastelería, proyecto demo">
-  </a>
-  <br>
-  <strong>JIRÉH Pastelería</strong>
-  <br>
-  <sub>JIRÉH Panadería y Pastelería (Cajamarca): catálogo de tortas… · Proyecto demo</sub>
-  <br><br>
-  <a href="https://github.com/FrankUsqAbant/jireh-pasteleria"><img src="https://img.shields.io/badge/C%C3%B3digo-0B1220?style=flat&logo=github&logoColor=22D3EE" alt="Código"></a>
-  <a href="https://jireh-pasteleria.pages.dev"><img src="https://img.shields.io/badge/Web-22D3EE?style=flat&logoColor=0B1220" alt="Web"></a>
-</td>
-<td width="33%" align="center" valign="top">
-  <a href="https://frankusqabant.github.io/starter-project-eleventy/">
-    <img src="https://raw.githubusercontent.com/FrankUsqAbant/starter-project-eleventy/main/docs/preview.webp" width="600" alt="Starter Eleventy, proyecto demo">
-  </a>
-  <br>
-  <strong>Starter Eleventy</strong>
-  <br>
-  <sub>Eleventy Starter — plantilla base para sitios estáticos rápidos con 11ty…</sub>
-  <br><br>
-  <a href="https://github.com/FrankUsqAbant/starter-project-eleventy"><img src="https://img.shields.io/badge/C%C3%B3digo-0B1220?style=flat&logo=github&logoColor=22D3EE" alt="Código"></a>
-  <a href="https://frankusqabant.github.io/starter-project-eleventy/"><img src="https://img.shields.io/badge/Web-22D3EE?style=flat&logoColor=0B1220" alt="Web"></a>
-</td>
-<td width="33%" align="center" valign="top">
-  <a href="https://frankusqabant.github.io/vertice-moda/">
-    <img src="assets/projects/vertice-moda.webp" width="600" alt="Vértice Moda, proyecto demo">
-  </a>
-  <br>
-  <strong>Vértice Moda</strong>
-  <br>
-  <sub>VÉRTICE Moda — sitio web editorial de sastrería masculina contemporánea en tema…</sub>
-  <br><br>
-  <a href="https://github.com/FrankUsqAbant/vertice-moda"><img src="https://img.shields.io/badge/C%C3%B3digo-0B1220?style=flat&logo=github&logoColor=22D3EE" alt="Código"></a>
-  <a href="https://frankusqabant.github.io/vertice-moda/"><img src="https://img.shields.io/badge/Web-22D3EE?style=flat&logoColor=0B1220" alt="Web"></a>
-</td>
-</tr>
-</table>
+<p align="center">
+  <a href="https://frank-abanto.pages.dev/"><img src="assets/cards/frank-abanto.svg" width="272" alt="Portafolio"></a>
+  <a href="https://concepto-un-dia.pages.dev"><img src="assets/cards/concepto-un-dia.svg" width="272" alt="Concepto Un Día, proyecto demo"></a>
+  <a href="https://hostal-aguilar.pages.dev"><img src="assets/cards/hostal-aguilar.svg" width="272" alt="Hostal Aguilar, proyecto demo"></a>
+  <a href="https://jireh-pasteleria.pages.dev"><img src="assets/cards/jireh-pasteleria.svg" width="272" alt="JIRÉH Pastelería, proyecto demo"></a>
+  <a href="https://frankusqabant.github.io/starter-project-eleventy/"><img src="assets/cards/starter-project-eleventy.svg" width="272" alt="Starter Eleventy, proyecto demo"></a>
+  <a href="https://frankusqabant.github.io/vertice-moda/"><img src="assets/cards/vertice-moda.svg" width="272" alt="Vértice Moda, proyecto demo"></a>
+</p>
+<p align="center">
+  <sub>Código en GitHub: <a href="https://github.com/FrankUsqAbant/frank-abanto">Portafolio</a> · <a href="https://github.com/FrankUsqAbant/concepto-un-dia">Concepto Un Día</a> · <a href="https://github.com/FrankUsqAbant/hostal-aguilar">Hostal Aguilar</a> · <a href="https://github.com/FrankUsqAbant/jireh-pasteleria">JIRÉH Pastelería</a> · <a href="https://github.com/FrankUsqAbant/starter-project-eleventy">Starter Eleventy</a> · <a href="https://github.com/FrankUsqAbant/vertice-moda">Vértice Moda</a></sub>
+</p>
 <!-- PROJECTS:END -->
 
 ---
