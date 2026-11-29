@@ -119,7 +119,7 @@ def api(path: str, params: dict | None = None) -> object:
         return json.load(resp)
 
 
-def head_ok(url: str, max_bytes: int = 250_000) -> bool:
+def head_ok(url: str, max_bytes: int = 1_000_000) -> bool:
     try:
         req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "FrankUsqAbant-profile-readme"})
         with urllib.request.urlopen(req, timeout=4) as resp:
@@ -185,6 +185,8 @@ def list_featured(today: date | None = None) -> list[dict]:
             if rname.lower() in EXCLUDED:
                 continue
             if rname not in PINNED and not sanitize_homepage(repo.get("homepage")):
+                continue
+            if not thumbnail(repo):
                 continue
             eligible[rname] = repo
         if len(repos) < 100:
@@ -271,12 +273,15 @@ def card_description(repo: dict) -> str:
     return text
 
 
-def thumbnail(repo: dict) -> str:
+def thumbnail(repo: dict) -> str | None:
+    if "_thumbnail" in repo:
+        return repo["_thumbnail"]
     name = repo["name"]
     here = os.path.dirname(os.path.abspath(README))
     for ext in ("webp", "jpg", "png"):
         rel = f"assets/projects/{name}.{ext}"
         if os.path.isfile(os.path.join(here, rel)):
+            repo["_thumbnail"] = rel
             return rel
     branch = repo.get("default_branch") or "main"
     for path in (
@@ -291,8 +296,10 @@ def thumbnail(repo: dict) -> str:
     ):
         url = f"https://raw.githubusercontent.com/{USERNAME}/{name}/{branch}/{path}"
         if head_ok(url):
+            repo["_thumbnail"] = url
             return url
-    return f"https://opengraph.githubassets.com/1/{USERNAME}/{name}"
+    repo["_thumbnail"] = None
+    return None
 
 
 def render_card(repo: dict) -> str:
@@ -301,7 +308,7 @@ def render_card(repo: dict) -> str:
     desc = card_description(repo)
     repo_url = repo.get("html_url") or f"https://github.com/{USERNAME}/{name}"
     web = sanitize_homepage(repo.get("homepage"))
-    thumb = thumbnail(repo)
+    thumb = thumbnail(repo) or ""
     link = web or repo_url
     alt = html.escape(title if name == "frank-abanto" else f"{title}, proyecto demo")
     web_badge = ""

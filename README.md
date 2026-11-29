@@ -111,7 +111,7 @@ Sitio oficial: https://frank-abanto.pages.dev/
 </td>
 <td width="33%" align="center" valign="top">
   <a href="https://frankusqabant.github.io/vertice-moda/">
-    <img src="https://opengraph.githubassets.com/1/FrankUsqAbant/vertice-moda" width="600" height="375" loading="lazy" alt="Vértice Moda, proyecto demo">
+    <img src="assets/projects/vertice-moda.webp" width="600" height="375" loading="lazy" alt="Vértice Moda, proyecto demo">
   </a>
   <br>
   <strong>Vértice Moda</strong>
