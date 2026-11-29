@@ -72,32 +72,6 @@ Sitio oficial: https://frank-abanto.pages.dev/
   <a href="https://concepto-un-dia.pages.dev"><img src="https://img.shields.io/badge/Web-22D3EE?style=for-the-badge&logoColor=0B1220" alt="Web"></a>
 </td>
 <td width="33%" align="center" valign="top">
-  <a href="https://jireh-pasteleria.pages.dev">
-    <img src="assets/projects/jireh-pasteleria.webp" width="600" height="375" loading="lazy" alt="JIRÉH Pastelería, proyecto demo">
-  </a>
-  <br>
-  <strong>JIRÉH Pastelería</strong>
-  <br>
-  <sub>JIRÉH Panadería y Pastelería (Cajamarca): catálogo de tortas, &#x27;Arma tu torta&#x27; en vivo y pedidos por WhatsApp · Proyecto demo</sub>
-  <br><br>
-  <a href="https://github.com/FrankUsqAbant/jireh-pasteleria"><img src="https://img.shields.io/badge/C%C3%B3digo-0B1220?style=for-the-badge&logo=github&logoColor=22D3EE" alt="Código"></a>
-  <a href="https://jireh-pasteleria.pages.dev"><img src="https://img.shields.io/badge/Web-22D3EE?style=for-the-badge&logoColor=0B1220" alt="Web"></a>
-</td>
-</tr>
-<tr>
-<td width="33%" align="center" valign="top">
-  <a href="https://chavez-originals.pages.dev">
-    <img src="assets/projects/chavez-originals.webp" width="600" height="375" loading="lazy" alt="Chavez Originals, proyecto demo">
-  </a>
-  <br>
-  <strong>Chavez Originals</strong>
-  <br>
-  <sub>Chavez Originals (Cajamarca): tienda de calzado con vitrina interactiva, catálogo administrable con Supabase y pedidos por WhatsApp · Proyecto demo</sub>
-  <br><br>
-  <a href="https://github.com/FrankUsqAbant/chavez-originals"><img src="https://img.shields.io/badge/C%C3%B3digo-0B1220?style=for-the-badge&logo=github&logoColor=22D3EE" alt="Código"></a>
-  <a href="https://chavez-originals.pages.dev"><img src="https://img.shields.io/badge/Web-22D3EE?style=for-the-badge&logoColor=0B1220" alt="Web"></a>
-</td>
-<td width="33%" align="center" valign="top">
   <a href="https://hostal-aguilar.pages.dev">
     <img src="assets/projects/hostal-aguilar.webp" width="600" height="375" loading="lazy" alt="Hostal Aguilar, proyecto demo">
   </a>
@@ -109,7 +83,44 @@ Sitio oficial: https://frank-abanto.pages.dev/
   <a href="https://github.com/FrankUsqAbant/hostal-aguilar"><img src="https://img.shields.io/badge/C%C3%B3digo-0B1220?style=for-the-badge&logo=github&logoColor=22D3EE" alt="Código"></a>
   <a href="https://hostal-aguilar.pages.dev"><img src="https://img.shields.io/badge/Web-22D3EE?style=for-the-badge&logoColor=0B1220" alt="Web"></a>
 </td>
-<td width="33%"></td>
+</tr>
+<tr>
+<td width="33%" align="center" valign="top">
+  <a href="https://jireh-pasteleria.pages.dev">
+    <img src="assets/projects/jireh-pasteleria.webp" width="600" height="375" loading="lazy" alt="JIRÉH Pastelería, proyecto demo">
+  </a>
+  <br>
+  <strong>JIRÉH Pastelería</strong>
+  <br>
+  <sub>JIRÉH Panadería y Pastelería (Cajamarca): catálogo de tortas, &#x27;Arma tu torta&#x27; en vivo y pedidos por WhatsApp · Proyecto demo</sub>
+  <br><br>
+  <a href="https://github.com/FrankUsqAbant/jireh-pasteleria"><img src="https://img.shields.io/badge/C%C3%B3digo-0B1220?style=for-the-badge&logo=github&logoColor=22D3EE" alt="Código"></a>
+  <a href="https://jireh-pasteleria.pages.dev"><img src="https://img.shields.io/badge/Web-22D3EE?style=for-the-badge&logoColor=0B1220" alt="Web"></a>
+</td>
+<td width="33%" align="center" valign="top">
+  <a href="https://frankusqabant.github.io/starter-project-eleventy/">
+    <img src="https://raw.githubusercontent.com/FrankUsqAbant/starter-project-eleventy/main/docs/preview.webp" width="600" height="375" loading="lazy" alt="Starter Eleventy, proyecto demo">
+  </a>
+  <br>
+  <strong>Starter Eleventy</strong>
+  <br>
+  <sub>Eleventy Starter — plantilla base para sitios estáticos rápidos con 11ty, Markdown, Nunjucks y modo oscuro · Proyecto de práctica</sub>
+  <br><br>
+  <a href="https://github.com/FrankUsqAbant/starter-project-eleventy"><img src="https://img.shields.io/badge/C%C3%B3digo-0B1220?style=for-the-badge&logo=github&logoColor=22D3EE" alt="Código"></a>
+  <a href="https://frankusqabant.github.io/starter-project-eleventy/"><img src="https://img.shields.io/badge/Web-22D3EE?style=for-the-badge&logoColor=0B1220" alt="Web"></a>
+</td>
+<td width="33%" align="center" valign="top">
+  <a href="https://frankusqabant.github.io/vertice-moda/">
+    <img src="https://opengraph.githubassets.com/1/FrankUsqAbant/vertice-moda" width="600" height="375" loading="lazy" alt="Vértice Moda, proyecto demo">
+  </a>
+  <br>
+  <strong>Vértice Moda</strong>
+  <br>
+  <sub>VÉRTICE Moda — sitio web editorial de sastrería masculina contemporánea en tema oscuro con HTML/CSS vanilla · Proyecto demo</sub>
+  <br><br>
+  <a href="https://github.com/FrankUsqAbant/vertice-moda"><img src="https://img.shields.io/badge/C%C3%B3digo-0B1220?style=for-the-badge&logo=github&logoColor=22D3EE" alt="Código"></a>
+  <a href="https://frankusqabant.github.io/vertice-moda/"><img src="https://img.shields.io/badge/Web-22D3EE?style=for-the-badge&logoColor=0B1220" alt="Web"></a>
+</td>
 </tr>
 </table>
 <!-- PROJECTS:END -->

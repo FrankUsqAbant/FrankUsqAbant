@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
 """Update only the README projects grid between PROJECTS markers.
 
-Selects public, non-fork, non-archived repos with topic `portfolio` or
-`featured`, newest push first, max 6. Stdlib only (no pip).
+Always renders 6 public, non-fork, non-archived repos with a valid homepage:
+- Slot 1: pinned official portfolio (`frank-abanto`).
+- Up to 2 fresh spotlight slots: newly created repos (last 14 days), newest first.
+- Remaining slots: deterministic daily rotation combining `portfolio`/`featured`
+  repos and the rest of the valid public demos so the grid varies every day.
+Stdlib only (no pip).
 """
 from __future__ import annotations
 
+from datetime import date, datetime, timezone
 import html
 import json
 import os
@@ -23,12 +28,16 @@ if not os.path.isfile(README):
 START = "<!-- PROJECTS:START -->"
 END = "<!-- PROJECTS:END -->"
 MAX_PROJECTS = 6
+NEW_PROJECT_DAYS = 14
+MAX_NEW_SLOTS = 2
+MIN_GENERAL_SLOTS = 2
 TIMEOUT = 8
 
-# Friendly titles for the current grid; new repos fall back to a prettified name.
-EXCLUDED = {"abanto.dev", "kasa-nord"}
-ALWAYS_INCLUDE = {"frank-abanto"}
+# Exclusions (case-insensitive): profile repo and deprecated old portfolio.
+EXCLUDED = {"frankusqabant", "abanto.dev"}
+PINNED = ("frank-abanto",)
 
+# Friendly titles for known repos; new repos fall back to a prettified name.
 TITLES = {
     "frank-abanto": "Portafolio",
     "chavez-originals": "Chavez Originals",
@@ -37,6 +46,18 @@ TITLES = {
     "concepto-un-dia": "Concepto Un Día",
     "extracto": "Extracto",
     "kasa-nord": "Kasa Nord",
+    "FrankUsqAbant.github.io": "Tarjeta Digital",
+    "PlatosYa": "PlatosYa",
+    "PokeAPI": "PokéAPI",
+    "Proyecto-Library": "Proyecto Library",
+    "aurea-dental": "Áurea Dental",
+    "vertice-moda": "Vértice Moda",
+    "simple-yoga-elite": "Simple Yoga Elite",
+    "revista-de-proyectos": "Revista de Proyectos",
+    "astro-sitio-web": "Astro Sitio Web",
+    "starter-project-eleventy": "Starter Eleventy",
+    "parallax": "Parallax",
+    "pagina-taller-maquetacion": "Taller Maquetación",
 }
 
 DEMO_HINTS = (
@@ -63,6 +84,22 @@ BADGE_WEB = "https://img.shields.io/badge/Web-22D3EE?style=for-the-badge&logoCol
 
 def token() -> str:
     return os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or ""
+
+
+def rotation_date() -> date:
+    override = os.environ.get("ROTATION_DATE", "").strip()
+    if override:
+        return date.fromisoformat(override)
+    return datetime.now(timezone.utc).date()
+
+
+def parse_iso_date(value: str | None) -> date | None:
+    if not value:
+        return None
+    try:
+        return date.fromisoformat(value[:10])
+    except ValueError:
+        return None
 
 
 def api(path: str, params: dict | None = None) -> object:
@@ -104,14 +141,29 @@ def sanitize_homepage(url: str | None) -> str | None:
         return None
     if not url.startswith(("http://", "https://")):
         url = "https://" + url
-    host = urllib.parse.urlparse(url).netloc.lower().split(":")[0]
+    parsed = urllib.parse.urlparse(url)
+    host = parsed.netloc.lower().split(":")[0]
+    if not host or "." not in host:
+        return None
     if host in {"abanto.dev", "www.abanto.dev", "frank-abanto.pages.dev"}:
         return "https://frank-abanto.pages.dev/"
     return url
 
 
-def list_featured() -> list[dict]:
-    seen: dict[str, dict] = {}
+def rotate_pick(pool: list[dict], count: int, seed: int, step: int = 1) -> list[dict]:
+    if count <= 0 or not pool:
+        return []
+    n = len(pool)
+    start = (seed * step) % n
+    take = min(count, n)
+    return [pool[(start + i) % n] for i in range(take)]
+
+
+def list_featured(today: date | None = None) -> list[dict]:
+    today = today or rotation_date()
+    day_seed = today.toordinal()
+
+    eligible: dict[str, dict] = {}
     page = 1
     while page <= 3:
         repos = api(
@@ -130,16 +182,72 @@ def list_featured() -> list[dict]:
             if repo.get("fork") or repo.get("archived") or repo.get("private"):
                 continue
             rname = repo["name"]
-            if rname in EXCLUDED:
+            if rname.lower() in EXCLUDED:
                 continue
-            topics = {t.lower() for t in (repo.get("topics") or [])}
-            if rname not in ALWAYS_INCLUDE and "portfolio" not in topics and "featured" not in topics:
+            if rname not in PINNED and not sanitize_homepage(repo.get("homepage")):
                 continue
-            seen[rname] = repo
+            eligible[rname] = repo
         if len(repos) < 100:
             break
         page += 1
-    selected = sorted(seen.values(), key=lambda r: r.get("pushed_at") or "", reverse=True)
+
+    selected: list[dict] = []
+    chosen: set[str] = set()
+
+    def add_repo(repo: dict) -> None:
+        rname = repo["name"]
+        if rname not in chosen and len(selected) < MAX_PROJECTS:
+            chosen.add(rname)
+            selected.append(repo)
+
+    # 1. Pinned official portfolio always first.
+    for pname in PINNED:
+        if pname in eligible:
+            add_repo(eligible[pname])
+
+    # 2. Newly created repos (last NEW_PROJECT_DAYS days) get automatic spotlight.
+    fresh = []
+    for repo in eligible.values():
+        if repo["name"] in chosen:
+            continue
+        created = parse_iso_date(repo.get("created_at"))
+        if created and 0 <= (today - created).days <= NEW_PROJECT_DAYS:
+            fresh.append(repo)
+    fresh.sort(key=lambda r: (r.get("created_at") or "", r.get("pushed_at") or ""), reverse=True)
+    for repo in fresh[:MAX_NEW_SLOTS]:
+        add_repo(repo)
+
+    # 3. Remaining slots rotate daily across featured (portfolio/featured) and general demos.
+    featured_pool = []
+    general_pool = []
+    for repo in eligible.values():
+        if repo["name"] in chosen:
+            continue
+        topics = {t.lower() for t in (repo.get("topics") or [])}
+        if "portfolio" in topics or "featured" in topics:
+            featured_pool.append(repo)
+        else:
+            general_pool.append(repo)
+
+    featured_pool.sort(key=lambda r: r["name"].lower())
+    general_pool.sort(key=lambda r: r["name"].lower())
+
+    remaining = MAX_PROJECTS - len(selected)
+    if remaining > 0:
+        general_target = min(len(general_pool), max(MIN_GENERAL_SLOTS, remaining - len(featured_pool)))
+        featured_target = min(len(featured_pool), remaining - general_target)
+
+        for repo in rotate_pick(featured_pool, featured_target, day_seed, step=1):
+            add_repo(repo)
+        for repo in rotate_pick(general_pool, general_target, day_seed, step=max(1, general_target)):
+            add_repo(repo)
+
+    # 4. Backfill if either pool had fewer items than expected.
+    if len(selected) < MAX_PROJECTS:
+        leftover = [r for r in featured_pool + general_pool if r["name"] not in chosen]
+        for repo in rotate_pick(leftover, MAX_PROJECTS - len(selected), day_seed, step=1):
+            add_repo(repo)
+
     return selected[:MAX_PROJECTS]
 
 
@@ -153,8 +261,6 @@ def display_title(repo: dict) -> str:
 def card_description(repo: dict) -> str:
     name = repo["name"]
     text = (repo.get("description") or "").strip()
-    if name == "abanto.dev":
-        return text or "Mi sitio personal: proyectos, perfil y contacto."
     if name == "frank-abanto":
         return "Portafolio de un solo archivo: titular bordado con canvas y WebGL, y proyectos leídos de GitHub."
     if not text:
@@ -197,7 +303,7 @@ def render_card(repo: dict) -> str:
     web = sanitize_homepage(repo.get("homepage"))
     thumb = thumbnail(repo)
     link = web or repo_url
-    alt = html.escape(title if name in {"abanto.dev", "frank-abanto"} else f"{title}, proyecto demo")
+    alt = html.escape(title if name == "frank-abanto" else f"{title}, proyecto demo")
     web_badge = ""
     if web:
         web_badge = (
@@ -219,7 +325,7 @@ def render_card(repo: dict) -> str:
 
 def render_grid(repos: list[dict]) -> str:
     if not repos:
-        return "<sub>Aún no hay repositorios con el topic <code>portfolio</code>.</sub>\n"
+        return "<sub>Aún no hay repositorios públicos con demo activa.</sub>\n"
     rows = []
     for i in range(0, len(repos), 3):
         chunk = repos[i : i + 3]
