@@ -1,11 +1,11 @@
 <!--
 README de perfil de Frank Abanto (FrankUsqAbant).
-Sitio principal: https://abanto.pages.dev (junto con abanto.dev).
+Sitio oficial: https://frank-abanto.pages.dev/
 -->
 
 <div align="center">
 
-<a href="https://abanto.pages.dev">
+<a href="https://frank-abanto.pages.dev/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
@@ -15,7 +15,7 @@ Sitio principal: https://abanto.pages.dev (junto con abanto.dev).
 
 <br>
 
-<a href="https://abanto.pages.dev">
+<a href="https://frank-abanto.pages.dev/">
   <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&amp;weight=700&amp;size=24&amp;duration=2600&amp;pause=900&amp;color=22D3EE&amp;center=true&amp;vCenter=true&amp;width=900&amp;lines=Frank+Abanto+%E2%80%94+Dev+%26+Tech;Desarrollador+Web+%26+Automatizaciones;Webs+y+automatizaciones+que+resuelven+problemas+reales;Construyo%2C+aprendo+y+lo+comparto." alt="Frank Abanto — Desarrollador Web y Automatizaciones">
 </a>
 
@@ -48,6 +48,18 @@ Sitio principal: https://abanto.pages.dev (junto con abanto.dev).
 <table>
 <tr>
 <td width="33%" align="center" valign="top">
+  <a href="https://frank-abanto.pages.dev/">
+    <img src="assets/projects/frank-abanto.webp" width="600" height="375" loading="lazy" alt="Portafolio">
+  </a>
+  <br>
+  <strong>Portafolio</strong>
+  <br>
+  <sub>Portafolio de un solo archivo: titular bordado con canvas y WebGL, y proyectos leídos de GitHub.</sub>
+  <br><br>
+  <a href="https://github.com/FrankUsqAbant/frank-abanto"><img src="https://img.shields.io/badge/C%C3%B3digo-0B1220?style=for-the-badge&logo=github&logoColor=22D3EE" alt="Código"></a>
+  <a href="https://frank-abanto.pages.dev/"><img src="https://img.shields.io/badge/Web-22D3EE?style=for-the-badge&logoColor=0B1220" alt="Web"></a>
+</td>
+<td width="33%" align="center" valign="top">
   <a href="https://concepto-un-dia.pages.dev">
     <img src="assets/projects/concepto-un-dia.webp" width="600" height="375" loading="lazy" alt="Concepto Un Día, proyecto demo">
   </a>
@@ -71,6 +83,8 @@ Sitio principal: https://abanto.pages.dev (junto con abanto.dev).
   <a href="https://github.com/FrankUsqAbant/jireh-pasteleria"><img src="https://img.shields.io/badge/C%C3%B3digo-0B1220?style=for-the-badge&logo=github&logoColor=22D3EE" alt="Código"></a>
   <a href="https://jireh-pasteleria.pages.dev"><img src="https://img.shields.io/badge/Web-22D3EE?style=for-the-badge&logoColor=0B1220" alt="Web"></a>
 </td>
+</tr>
+<tr>
 <td width="33%" align="center" valign="top">
   <a href="https://chavez-originals.pages.dev">
     <img src="assets/projects/chavez-originals.webp" width="600" height="375" loading="lazy" alt="Chavez Originals, proyecto demo">
@@ -83,8 +97,6 @@ Sitio principal: https://abanto.pages.dev (junto con abanto.dev).
   <a href="https://github.com/FrankUsqAbant/chavez-originals"><img src="https://img.shields.io/badge/C%C3%B3digo-0B1220?style=for-the-badge&logo=github&logoColor=22D3EE" alt="Código"></a>
   <a href="https://chavez-originals.pages.dev"><img src="https://img.shields.io/badge/Web-22D3EE?style=for-the-badge&logoColor=0B1220" alt="Web"></a>
 </td>
-</tr>
-<tr>
 <td width="33%" align="center" valign="top">
   <a href="https://hostal-aguilar.pages.dev">
     <img src="assets/projects/hostal-aguilar.webp" width="600" height="375" loading="lazy" alt="Hostal Aguilar, proyecto demo">
@@ -97,30 +109,7 @@ Sitio principal: https://abanto.pages.dev (junto con abanto.dev).
   <a href="https://github.com/FrankUsqAbant/hostal-aguilar"><img src="https://img.shields.io/badge/C%C3%B3digo-0B1220?style=for-the-badge&logo=github&logoColor=22D3EE" alt="Código"></a>
   <a href="https://hostal-aguilar.pages.dev"><img src="https://img.shields.io/badge/Web-22D3EE?style=for-the-badge&logoColor=0B1220" alt="Web"></a>
 </td>
-<td width="33%" align="center" valign="top">
-  <a href="https://abanto.pages.dev">
-    <img src="assets/projects/abanto.dev.webp" width="600" height="375" loading="lazy" alt="Portafolio">
-  </a>
-  <br>
-  <strong>Portafolio</strong>
-  <br>
-  <sub>Abanto.dev — sitio completo en React + TypeScript: servicios con demos, proyectos, sección «Aprende», agenda y paleta de comandos</sub>
-  <br><br>
-  <a href="https://github.com/FrankUsqAbant/abanto.dev"><img src="https://img.shields.io/badge/C%C3%B3digo-0B1220?style=for-the-badge&logo=github&logoColor=22D3EE" alt="Código"></a>
-  <a href="https://abanto.pages.dev"><img src="https://img.shields.io/badge/Web-22D3EE?style=for-the-badge&logoColor=0B1220" alt="Web"></a>
-</td>
-<td width="33%" align="center" valign="top">
-  <a href="https://frankusqabant.github.io/kasa-nord/">
-    <img src="assets/projects/kasa-nord.webp" width="600" height="375" loading="lazy" alt="Kasa Nord, proyecto demo">
-  </a>
-  <br>
-  <strong>Kasa Nord</strong>
-  <br>
-  <sub>Kasa Nord — landing de inmobiliaria de lujo en Lima. HTML/CSS/JS planos, sin build · Proyecto demo</sub>
-  <br><br>
-  <a href="https://github.com/FrankUsqAbant/kasa-nord"><img src="https://img.shields.io/badge/C%C3%B3digo-0B1220?style=for-the-badge&logo=github&logoColor=22D3EE" alt="Código"></a>
-  <a href="https://frankusqabant.github.io/kasa-nord/"><img src="https://img.shields.io/badge/Web-22D3EE?style=for-the-badge&logoColor=0B1220" alt="Web"></a>
-</td>
+<td width="33%"></td>
 </tr>
 </table>
 <!-- PROJECTS:END -->
@@ -177,7 +166,7 @@ Sitio principal: https://abanto.pages.dev (junto con abanto.dev).
 
 <div align="center">
 
-<a href="https://abanto.pages.dev">
+<a href="https://frank-abanto.pages.dev/">
   <img src="https://img.shields.io/badge/Portafolio-22D3EE?style=for-the-badge&logo=cloudflarepages&logoColor=0B1220" alt="Portafolio">
 </a>&nbsp;&nbsp;
 <a href="https://frankusqabant.github.io/">

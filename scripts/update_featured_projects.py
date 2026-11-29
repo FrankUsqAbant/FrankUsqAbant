@@ -26,9 +26,11 @@ MAX_PROJECTS = 6
 TIMEOUT = 8
 
 # Friendly titles for the current grid; new repos fall back to a prettified name.
+EXCLUDED = {"abanto.dev", "kasa-nord"}
+ALWAYS_INCLUDE = {"frank-abanto"}
+
 TITLES = {
-    "abanto.dev": "Portafolio",
-    "frank-abanto": "Frank Abanto",
+    "frank-abanto": "Portafolio",
     "chavez-originals": "Chavez Originals",
     "jireh-pasteleria": "JIRÉH Pastelería",
     "hostal-aguilar": "Hostal Aguilar",
@@ -103,8 +105,8 @@ def sanitize_homepage(url: str | None) -> str | None:
     if not url.startswith(("http://", "https://")):
         url = "https://" + url
     host = urllib.parse.urlparse(url).netloc.lower().split(":")[0]
-    if host in {"abanto.dev", "www.abanto.dev"}:
-        return "https://abanto.pages.dev"
+    if host in {"abanto.dev", "www.abanto.dev", "frank-abanto.pages.dev"}:
+        return "https://frank-abanto.pages.dev/"
     return url
 
 
@@ -127,10 +129,13 @@ def list_featured() -> list[dict]:
         for repo in repos:
             if repo.get("fork") or repo.get("archived") or repo.get("private"):
                 continue
-            topics = {t.lower() for t in (repo.get("topics") or [])}
-            if "portfolio" not in topics and "featured" not in topics:
+            rname = repo["name"]
+            if rname in EXCLUDED:
                 continue
-            seen[repo["name"]] = repo
+            topics = {t.lower() for t in (repo.get("topics") or [])}
+            if rname not in ALWAYS_INCLUDE and "portfolio" not in topics and "featured" not in topics:
+                continue
+            seen[rname] = repo
         if len(repos) < 100:
             break
         page += 1
