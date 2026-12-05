@@ -47,14 +47,14 @@ Sitio oficial: https://frank-abanto.pages.dev/
 <!-- PROJECTS:START -->
 <p align="center">
   <a href="https://frank-abanto.pages.dev/"><img src="assets/cards/frank-abanto.svg" width="272" alt="Sitio Web"></a>
-  <a href="https://frankusqabant.github.io/kasa-nord/"><img src="assets/cards/kasa-nord.svg" width="272" alt="Kasa Nord, proyecto demo"></a>
   <a href="https://chavez-originals.pages.dev"><img src="assets/cards/chavez-originals.svg" width="272" alt="Chavez Originals, proyecto demo"></a>
   <a href="https://concepto-un-dia.pages.dev"><img src="assets/cards/concepto-un-dia.svg" width="272" alt="Concepto Un Día, proyecto demo"></a>
-  <a href="https://frankusqabant.github.io/revista-de-proyectos/"><img src="assets/cards/revista-de-proyectos.svg" width="272" alt="Revista de Proyectos, proyecto demo"></a>
-  <a href="https://frankusqabant.github.io/simple-yoga-elite/"><img src="assets/cards/simple-yoga-elite.svg" width="272" alt="Simple Yoga Elite, proyecto demo"></a>
+  <a href="https://hostal-aguilar.pages.dev"><img src="assets/cards/hostal-aguilar.svg" width="272" alt="Hostal Aguilar, proyecto demo"></a>
+  <a href="https://frankusqabant.github.io/starter-project-eleventy/"><img src="assets/cards/starter-project-eleventy.svg" width="272" alt="Starter Eleventy, proyecto demo"></a>
+  <a href="https://frankusqabant.github.io/vertice-moda/"><img src="assets/cards/vertice-moda.svg" width="272" alt="Vértice Moda, proyecto demo"></a>
 </p>
 <p align="center">
-  <sub>Código en GitHub: <a href="https://github.com/FrankUsqAbant/frank-abanto">Sitio Web</a> · <a href="https://github.com/FrankUsqAbant/kasa-nord">Kasa Nord</a> · <a href="https://github.com/FrankUsqAbant/chavez-originals">Chavez Originals</a> · <a href="https://github.com/FrankUsqAbant/concepto-un-dia">Concepto Un Día</a> · <a href="https://github.com/FrankUsqAbant/revista-de-proyectos">Revista de Proyectos</a> · <a href="https://github.com/FrankUsqAbant/simple-yoga-elite">Simple Yoga Elite</a></sub>
+  <sub>Código en GitHub: <a href="https://github.com/FrankUsqAbant/frank-abanto">Sitio Web</a> · <a href="https://github.com/FrankUsqAbant/chavez-originals">Chavez Originals</a> · <a href="https://github.com/FrankUsqAbant/concepto-un-dia">Concepto Un Día</a> · <a href="https://github.com/FrankUsqAbant/hostal-aguilar">Hostal Aguilar</a> · <a href="https://github.com/FrankUsqAbant/starter-project-eleventy">Starter Eleventy</a> · <a href="https://github.com/FrankUsqAbant/vertice-moda">Vértice Moda</a></sub>
 </p>
 <!-- PROJECTS:END -->
 
