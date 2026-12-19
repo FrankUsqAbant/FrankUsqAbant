@@ -47,14 +47,14 @@ Sitio oficial: https://frank-abanto.pages.dev/
 <!-- PROJECTS:START -->
 <p align="center">
   <a href="https://frank-abanto.pages.dev/"><img src="assets/cards/frank-abanto.svg" width="272" alt="Sitio Web"></a>
-  <a href="https://platos-ya.vercel.app"><img src="assets/cards/PlatosYa.svg" width="272" alt="PlatosYa, proyecto demo"></a>
   <a href="https://frankusqabant.github.io/simple-yoga-elite/"><img src="assets/cards/simple-yoga-elite.svg" width="272" alt="Simple Yoga Elite, proyecto demo"></a>
   <a href="https://frankusqabant.github.io/vertice-moda/"><img src="assets/cards/vertice-moda.svg" width="272" alt="Vértice Moda, proyecto demo"></a>
-  <a href="https://frankusqabant.github.io/astro-sitio-web/"><img src="assets/cards/astro-sitio-web.svg" width="272" alt="Astro Sitio Web, proyecto demo"></a>
-  <a href="https://frankusqabant.github.io/"><img src="assets/cards/FrankUsqAbant.github.io.svg" width="272" alt="Tarjeta Digital, proyecto demo"></a>
+  <a href="https://frankusqabant.github.io/aurea-dental/"><img src="assets/cards/aurea-dental.svg" width="272" alt="Áurea Dental, proyecto demo"></a>
+  <a href="https://frankusqabant.github.io/pagina-taller-maquetacion/portafolio-cv/"><img src="assets/cards/pagina-taller-maquetacion.svg" width="272" alt="Taller Maquetación, proyecto demo"></a>
+  <a href="https://frankusqabant.github.io/parallax/"><img src="assets/cards/parallax.svg" width="272" alt="Parallax, proyecto demo"></a>
 </p>
 <p align="center">
-  <sub>Código en GitHub: <a href="https://github.com/FrankUsqAbant/frank-abanto">Sitio Web</a> · <a href="https://github.com/FrankUsqAbant/PlatosYa">PlatosYa</a> · <a href="https://github.com/FrankUsqAbant/simple-yoga-elite">Simple Yoga Elite</a> · <a href="https://github.com/FrankUsqAbant/vertice-moda">Vértice Moda</a> · <a href="https://github.com/FrankUsqAbant/astro-sitio-web">Astro Sitio Web</a> · <a href="https://github.com/FrankUsqAbant/FrankUsqAbant.github.io">Tarjeta Digital</a></sub>
+  <sub>Código en GitHub: <a href="https://github.com/FrankUsqAbant/frank-abanto">Sitio Web</a> · <a href="https://github.com/FrankUsqAbant/simple-yoga-elite">Simple Yoga Elite</a> · <a href="https://github.com/FrankUsqAbant/vertice-moda">Vértice Moda</a> · <a href="https://github.com/FrankUsqAbant/aurea-dental">Áurea Dental</a> · <a href="https://github.com/FrankUsqAbant/pagina-taller-maquetacion">Taller Maquetación</a> · <a href="https://github.com/FrankUsqAbant/parallax">Parallax</a></sub>
 </p>
 <!-- PROJECTS:END -->
 
