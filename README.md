@@ -47,14 +47,14 @@ Sitio oficial: https://frank-abanto.pages.dev/
 <!-- PROJECTS:START -->
 <p align="center">
   <a href="https://frank-abanto.pages.dev/"><img src="assets/cards/frank-abanto.svg" width="272" alt="Sitio Web"></a>
-  <a href="https://frankusqabant.github.io/simple-yoga-elite/"><img src="assets/cards/simple-yoga-elite.svg" width="272" alt="Simple Yoga Elite, proyecto demo"></a>
   <a href="https://frankusqabant.github.io/vertice-moda/"><img src="assets/cards/vertice-moda.svg" width="272" alt="Vértice Moda, proyecto demo"></a>
   <a href="https://frankusqabant.github.io/aurea-dental/"><img src="assets/cards/aurea-dental.svg" width="272" alt="Áurea Dental, proyecto demo"></a>
-  <a href="https://frankusqabant.github.io/pagina-taller-maquetacion/portafolio-cv/"><img src="assets/cards/pagina-taller-maquetacion.svg" width="272" alt="Taller Maquetación, proyecto demo"></a>
-  <a href="https://frankusqabant.github.io/parallax/"><img src="assets/cards/parallax.svg" width="272" alt="Parallax, proyecto demo"></a>
+  <a href="https://chavez-originals.pages.dev"><img src="assets/cards/chavez-originals.svg" width="272" alt="Chavez Originals, proyecto demo"></a>
+  <a href="https://frankusqabant.github.io/PokeAPI/"><img src="assets/cards/PokeAPI.svg" width="272" alt="PokéAPI, proyecto demo"></a>
+  <a href="https://frankusqabant.github.io/Proyecto-Library/"><img src="assets/cards/Proyecto-Library.svg" width="272" alt="Proyecto Library, proyecto demo"></a>
 </p>
 <p align="center">
-  <sub>Código en GitHub: <a href="https://github.com/FrankUsqAbant/frank-abanto">Sitio Web</a> · <a href="https://github.com/FrankUsqAbant/simple-yoga-elite">Simple Yoga Elite</a> · <a href="https://github.com/FrankUsqAbant/vertice-moda">Vértice Moda</a> · <a href="https://github.com/FrankUsqAbant/aurea-dental">Áurea Dental</a> · <a href="https://github.com/FrankUsqAbant/pagina-taller-maquetacion">Taller Maquetación</a> · <a href="https://github.com/FrankUsqAbant/parallax">Parallax</a></sub>
+  <sub>Código en GitHub: <a href="https://github.com/FrankUsqAbant/frank-abanto">Sitio Web</a> · <a href="https://github.com/FrankUsqAbant/vertice-moda">Vértice Moda</a> · <a href="https://github.com/FrankUsqAbant/aurea-dental">Áurea Dental</a> · <a href="https://github.com/FrankUsqAbant/chavez-originals">Chavez Originals</a> · <a href="https://github.com/FrankUsqAbant/PokeAPI">PokéAPI</a> · <a href="https://github.com/FrankUsqAbant/Proyecto-Library">Proyecto Library</a></sub>
 </p>
 <!-- PROJECTS:END -->
 
