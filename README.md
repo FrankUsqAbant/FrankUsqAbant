@@ -47,14 +47,14 @@ Sitio oficial: https://frank-abanto.pages.dev/
 <!-- PROJECTS:START -->
 <p align="center">
   <a href="https://frank-abanto.pages.dev/"><img src="assets/cards/frank-abanto.svg" width="272" alt="Sitio Web"></a>
-  <a href="https://frankusqabant.github.io/aurea-dental/"><img src="assets/cards/aurea-dental.svg" width="272" alt="Áurea Dental, proyecto demo"></a>
   <a href="https://chavez-originals.pages.dev"><img src="assets/cards/chavez-originals.svg" width="272" alt="Chavez Originals, proyecto demo"></a>
   <a href="https://concepto-un-dia.pages.dev"><img src="assets/cards/concepto-un-dia.svg" width="272" alt="Concepto Un Día, proyecto demo"></a>
-  <a href="https://frankusqabant.github.io/revista-de-proyectos/"><img src="assets/cards/revista-de-proyectos.svg" width="272" alt="Revista de Proyectos, proyecto demo"></a>
-  <a href="https://frankusqabant.github.io/starter-project-eleventy/"><img src="assets/cards/starter-project-eleventy.svg" width="272" alt="Starter Eleventy, proyecto demo"></a>
+  <a href="https://hostal-aguilar.pages.dev"><img src="assets/cards/hostal-aguilar.svg" width="272" alt="Hostal Aguilar, proyecto demo"></a>
+  <a href="https://frankusqabant.github.io/astro-sitio-web/"><img src="assets/cards/astro-sitio-web.svg" width="272" alt="Astro Sitio Web, proyecto demo"></a>
+  <a href="https://frankusqabant.github.io/"><img src="assets/cards/FrankUsqAbant.github.io.svg" width="272" alt="Tarjeta Digital, proyecto demo"></a>
 </p>
 <p align="center">
-  <sub>Código en GitHub: <a href="https://github.com/FrankUsqAbant/frank-abanto">Sitio Web</a> · <a href="https://github.com/FrankUsqAbant/aurea-dental">Áurea Dental</a> · <a href="https://github.com/FrankUsqAbant/chavez-originals">Chavez Originals</a> · <a href="https://github.com/FrankUsqAbant/concepto-un-dia">Concepto Un Día</a> · <a href="https://github.com/FrankUsqAbant/revista-de-proyectos">Revista de Proyectos</a> · <a href="https://github.com/FrankUsqAbant/starter-project-eleventy">Starter Eleventy</a></sub>
+  <sub>Código en GitHub: <a href="https://github.com/FrankUsqAbant/frank-abanto">Sitio Web</a> · <a href="https://github.com/FrankUsqAbant/chavez-originals">Chavez Originals</a> · <a href="https://github.com/FrankUsqAbant/concepto-un-dia">Concepto Un Día</a> · <a href="https://github.com/FrankUsqAbant/hostal-aguilar">Hostal Aguilar</a> · <a href="https://github.com/FrankUsqAbant/astro-sitio-web">Astro Sitio Web</a> · <a href="https://github.com/FrankUsqAbant/FrankUsqAbant.github.io">Tarjeta Digital</a></sub>
 </p>
 <!-- PROJECTS:END -->
 
