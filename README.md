@@ -47,14 +47,14 @@ Sitio oficial: https://frank-abanto.pages.dev/
 <!-- PROJECTS:START -->
 <p align="center">
   <a href="https://frank-abanto.pages.dev/"><img src="assets/cards/frank-abanto.svg" width="272" alt="Sitio Web"></a>
-  <a href="https://chavez-originals.pages.dev"><img src="assets/cards/chavez-originals.svg" width="272" alt="Chavez Originals, proyecto demo"></a>
   <a href="https://concepto-un-dia.pages.dev"><img src="assets/cards/concepto-un-dia.svg" width="272" alt="Concepto Un Día, proyecto demo"></a>
   <a href="https://hostal-aguilar.pages.dev"><img src="assets/cards/hostal-aguilar.svg" width="272" alt="Hostal Aguilar, proyecto demo"></a>
-  <a href="https://frankusqabant.github.io/astro-sitio-web/"><img src="assets/cards/astro-sitio-web.svg" width="272" alt="Astro Sitio Web, proyecto demo"></a>
-  <a href="https://frankusqabant.github.io/"><img src="assets/cards/FrankUsqAbant.github.io.svg" width="272" alt="Tarjeta Digital, proyecto demo"></a>
+  <a href="https://jireh-pasteleria.pages.dev"><img src="assets/cards/jireh-pasteleria.svg" width="272" alt="JIRÉH Pastelería, proyecto demo"></a>
+  <a href="https://frankusqabant.github.io/pagina-taller-maquetacion/portafolio-cv/"><img src="assets/cards/pagina-taller-maquetacion.svg" width="272" alt="Taller Maquetación, proyecto demo"></a>
+  <a href="https://frankusqabant.github.io/parallax/"><img src="assets/cards/parallax.svg" width="272" alt="Parallax, proyecto demo"></a>
 </p>
 <p align="center">
-  <sub>Código en GitHub: <a href="https://github.com/FrankUsqAbant/frank-abanto">Sitio Web</a> · <a href="https://github.com/FrankUsqAbant/chavez-originals">Chavez Originals</a> · <a href="https://github.com/FrankUsqAbant/concepto-un-dia">Concepto Un Día</a> · <a href="https://github.com/FrankUsqAbant/hostal-aguilar">Hostal Aguilar</a> · <a href="https://github.com/FrankUsqAbant/astro-sitio-web">Astro Sitio Web</a> · <a href="https://github.com/FrankUsqAbant/FrankUsqAbant.github.io">Tarjeta Digital</a></sub>
+  <sub>Código en GitHub: <a href="https://github.com/FrankUsqAbant/frank-abanto">Sitio Web</a> · <a href="https://github.com/FrankUsqAbant/concepto-un-dia">Concepto Un Día</a> · <a href="https://github.com/FrankUsqAbant/hostal-aguilar">Hostal Aguilar</a> · <a href="https://github.com/FrankUsqAbant/jireh-pasteleria">JIRÉH Pastelería</a> · <a href="https://github.com/FrankUsqAbant/pagina-taller-maquetacion">Taller Maquetación</a> · <a href="https://github.com/FrankUsqAbant/parallax">Parallax</a></sub>
 </p>
 <!-- PROJECTS:END -->
 
