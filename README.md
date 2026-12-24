@@ -47,14 +47,14 @@ Sitio oficial: https://frank-abanto.pages.dev/
 <!-- PROJECTS:START -->
 <p align="center">
   <a href="https://frank-abanto.pages.dev/"><img src="assets/cards/frank-abanto.svg" width="272" alt="Sitio Web"></a>
-  <a href="https://concepto-un-dia.pages.dev"><img src="assets/cards/concepto-un-dia.svg" width="272" alt="Concepto Un Día, proyecto demo"></a>
   <a href="https://hostal-aguilar.pages.dev"><img src="assets/cards/hostal-aguilar.svg" width="272" alt="Hostal Aguilar, proyecto demo"></a>
   <a href="https://jireh-pasteleria.pages.dev"><img src="assets/cards/jireh-pasteleria.svg" width="272" alt="JIRÉH Pastelería, proyecto demo"></a>
-  <a href="https://frankusqabant.github.io/pagina-taller-maquetacion/portafolio-cv/"><img src="assets/cards/pagina-taller-maquetacion.svg" width="272" alt="Taller Maquetación, proyecto demo"></a>
-  <a href="https://frankusqabant.github.io/parallax/"><img src="assets/cards/parallax.svg" width="272" alt="Parallax, proyecto demo"></a>
+  <a href="https://frankusqabant.github.io/kasa-nord/"><img src="assets/cards/kasa-nord.svg" width="272" alt="Kasa Nord, proyecto demo"></a>
+  <a href="https://frankusqabant.github.io/PokeAPI/"><img src="assets/cards/PokeAPI.svg" width="272" alt="PokéAPI, proyecto demo"></a>
+  <a href="https://frankusqabant.github.io/Proyecto-Library/"><img src="assets/cards/Proyecto-Library.svg" width="272" alt="Proyecto Library, proyecto demo"></a>
 </p>
 <p align="center">
-  <sub>Código en GitHub: <a href="https://github.com/FrankUsqAbant/frank-abanto">Sitio Web</a> · <a href="https://github.com/FrankUsqAbant/concepto-un-dia">Concepto Un Día</a> · <a href="https://github.com/FrankUsqAbant/hostal-aguilar">Hostal Aguilar</a> · <a href="https://github.com/FrankUsqAbant/jireh-pasteleria">JIRÉH Pastelería</a> · <a href="https://github.com/FrankUsqAbant/pagina-taller-maquetacion">Taller Maquetación</a> · <a href="https://github.com/FrankUsqAbant/parallax">Parallax</a></sub>
+  <sub>Código en GitHub: <a href="https://github.com/FrankUsqAbant/frank-abanto">Sitio Web</a> · <a href="https://github.com/FrankUsqAbant/hostal-aguilar">Hostal Aguilar</a> · <a href="https://github.com/FrankUsqAbant/jireh-pasteleria">JIRÉH Pastelería</a> · <a href="https://github.com/FrankUsqAbant/kasa-nord">Kasa Nord</a> · <a href="https://github.com/FrankUsqAbant/PokeAPI">PokéAPI</a> · <a href="https://github.com/FrankUsqAbant/Proyecto-Library">Proyecto Library</a></sub>
 </p>
 <!-- PROJECTS:END -->
 
