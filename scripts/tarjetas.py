@@ -9,13 +9,12 @@ import base64
 import html
 import io
 import os
-import re
 
 from fontTools.pens.basePen import BasePen
 from fontTools.ttLib import TTFont
 from PIL import Image
 
-from fichas import FICHAS
+from fichas import FICHAS, ficha_nueva
 
 AQUI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FUENTES = {
@@ -94,15 +93,28 @@ def trazo(cual: str, texto: str, x: float, y: float, tam: float, color: str) -> 
     return f'<path fill="{color}" transform="translate({x} {y}) scale({k:.5f} {-k:.5f})" d="{pluma.d}"/>'
 
 
+def limpiar(cual: str, texto: str) -> str:
+    """Quita lo que la fuente no sabe dibujar (emojis, otros alfabetos)."""
+    return " ".join("".join(c for c in texto if c == " " or _glifo(FUENTES[cual], c)).split())
+
+
 def recortar(cual: str, texto: str, tam: float) -> str:
     if ancho(cual, texto, tam) <= MAX_TEXTO:
         return texto
+    trozos = texto.split(", ")  # mejor una frase entera hasta la coma que una cortada a medias
+    while len(trozos) > 1:
+        trozos.pop()
+        if ancho(cual, ", ".join(trozos), tam) <= MAX_TEXTO:
+            return ", ".join(trozos)
     palabras = texto.split()
     while len(palabras) > 1 and ancho(cual, " ".join(palabras) + "…", tam) > MAX_TEXTO:
         palabras.pop()
     while len(palabras) > 1 and palabras[-1].lower() in {"y", "o", "e", "de", "del", "la", "el", "los", "las", "con", "para", "por", "en", "a", "un", "una", "que", "su"}:
         palabras.pop()
-    return " ".join(palabras).rstrip(",.;:") + "…"
+    corto = " ".join(palabras).rstrip(",.;:")
+    while ancho(cual, corto + "…", tam) > MAX_TEXTO:
+        corto = corto[:-1]
+    return corto + "…"
 
 
 def zigzag(w: float, h: float, paso: float, d: float) -> str:
@@ -129,9 +141,8 @@ def color_de(im: Image.Image) -> str:
 def ficha(nombre: str, titulo: str, descripcion: str, im: Image.Image) -> tuple[str, str, str]:
     if nombre in FICHAS:
         return FICHAS[nombre]
-    frase = re.split(r"\s+[—–·]\s+", descripcion or "", maxsplit=1)[-1]
-    frase = re.split(r"[:.]", frase, maxsplit=1)[0].strip() or "Proyecto web"
-    return titulo, frase[0].upper() + frase[1:], color_de(im)
+    frase = limpiar("cursiva", ficha_nueva(nombre, descripcion)[1]) or "Proyecto web"
+    return limpiar("recta", titulo) or nombre, frase[0].upper() + frase[1:], color_de(im)
 
 
 def tarjeta(nombre: str, titulo: str, descripcion: str, imagen: bytes, m: dict = NORMAL) -> str:
