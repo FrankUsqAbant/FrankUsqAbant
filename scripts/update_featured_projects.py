@@ -173,11 +173,11 @@ def elegir(repos: list[dict], ahora: datetime) -> list[dict]:
 
 
 def enlace(destino: str, archivo: str, alto: int, alt: str) -> str:
-    """Media fila. En pantalla ancha lleva su medida exacta: así la página no salta al cargar."""
+    """Media fila. En pantalla ancha reserva su alto: así la página no salta al cargar."""
     normal, movil = f"{RAW}/{archivo.format('')}", f"{RAW}/{archivo.format('movil/')}"
     return (
         f'<a href="{html.escape(destino)}"><picture><source media="(max-width: 767px)" srcset="{movil}">'
-        f'<source media="(min-width: 1300px)" srcset="{normal}" width="415" height="{alto}">'
+        f'<source media="(min-width: 1300px)" srcset="{normal}" width="49.9%" height="{alto}">'
         f'<img src="{normal}" width="49.9%" align="top" alt="{html.escape(alt)}"></picture></a>'
     )
 
@@ -187,8 +187,8 @@ def cuadricula(repos: list[dict]) -> str:
     filas = []
     for i in range(0, len(repos), 2):
         par = repos[i:i + 2]
-        filas.append("".join(enlace(web(r), "cards/{}" + r["name"] + ".svg", 344, titulo(r)) for r in par))
-        filas.append("".join(enlace(r["html_url"], "cards/{}codigo.svg", 66, "Ver el código de " + titulo(r)) for r in par))
+        filas.append("".join(enlace(web(r), "cards/{}" + r["name"] + ".svg", 349, titulo(r)) for r in par))
+        filas.append("".join(enlace(r["html_url"], "cards/{}codigo.svg", 67, "Ver el código de " + titulo(r)) for r in par))
     return '<p align="center">\n' + "<br>\n".join(filas) + "\n</p>"
 
 
