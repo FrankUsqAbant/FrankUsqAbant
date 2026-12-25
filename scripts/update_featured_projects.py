@@ -6,7 +6,8 @@
   no se repite ni se salta ninguno. No se cuenta por reloj porque GitHub atrasa u omite
   la mayoría de los horarios: pidiendo uno cada media hora concede unos 3 al día.
 - Entre un cambio y otro pasan al menos 3 h; con Run workflow cambian al momento.
-- Un repo creado en los últimos 14 días sale siempre primero (uno por cambio).
+- El que cumple los requisitos por primera vez sale primero en el siguiente cambio, aunque su repo
+  sea antiguo. Uno creado en los últimos 14 días también va primero (uno por cambio).
 - Un repo nuevo entra solo: basta con que sea público y tenga homepage (Website).
   Usa su captura si existe (`frank-abanto/proyectos/<repo>.webp`, `docs/preview.webp`…);
   si no, Chrome le toma la foto a su web. Su título y su frase salen de la descripción
@@ -197,19 +198,22 @@ def siguientes(lista: list[dict], cuantos: int, antes: list[str]) -> list[dict]:
     lista = sorted(lista, key=lambda r: r["name"].lower())
     vistos = [n.lower() for n in antes if any(r["name"] == n for r in lista)]
     desde = next((i for i, r in enumerate(lista) if vistos and r["name"].lower() > vistos[-1]), 0)
-    return (lista[desde:] + lista[:desde])[:cuantos]
+    # Los que están ahora mismo en pantalla van al final: ninguno sale dos veces seguidas.
+    return sorted(lista[desde:] + lista[:desde], key=lambda r: r["name"] in antes)[:cuantos]
 
 
-def elegir(repos: list[dict], ahora: datetime, antes: list[str]) -> list[dict]:
+def elegir(repos: list[dict], ahora: datetime, antes: list[str], estrenos: set[str]) -> list[dict]:
+    """Primero los que salen por primera vez; si no hay, un repo recién creado. Los demás, por turno."""
     nuevos = [
         r for r in repos
         if (ahora - datetime.fromisoformat(r["created_at"].replace("Z", "+00:00"))).days < DIAS_NUEVO
     ]
-    primero = siguientes(nuevos, 1, antes[:1])
+    primero = [r for r in repos if r["name"] in estrenos] or siguientes(nuevos, 1, antes[:1])
     otros = [r for r in repos if r not in primero]
     portafolio = [r for r in otros if {"portfolio", "featured"} & set(r.get("topics") or [])]
     resto = [r for r in otros if r not in portafolio]
-    sale = primero + siguientes(portafolio, DE_PORTAFOLIO - len(primero), antes) + siguientes(resto, DEL_RESTO, antes)
+    quedan = max(0, DE_PORTAFOLIO - len(primero))
+    sale = primero + siguientes(portafolio, quedan, antes) + siguientes(resto, DEL_RESTO, antes)
     sale += [r for r in repos if r not in sale]
     return sale[:DE_PORTAFOLIO + DEL_RESTO]
 
@@ -235,6 +239,15 @@ def cuadricula(repos: list[dict]) -> str:
 
 
 def main() -> None:
+    refrescar = os.environ.get("REFRESCAR", "").strip()
+    a_mano = os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch" and not refrescar
+    cuando = os.environ.get("ROTATION_DATE")
+    ahora = datetime.fromisoformat(cuando).replace(tzinfo=timezone.utc) if cuando else datetime.now(timezone.utc)
+    with open(README, encoding="utf-8") as f:
+        texto = f.read()
+    if INICIO not in texto or FIN not in texto:
+        raise SystemExit("Faltan los marcadores PROJECTS en README.md")
+    antes, cambio = en_pantalla(texto)
     repos = [
         r for r in mis_repos()
         if not (r["fork"] or r["archived"] or r["private"]) and r["name"].lower() not in EXCLUIDOS and web(r)
@@ -243,22 +256,17 @@ def main() -> None:
         mal = [r["name"] for r, m in zip(repos, varios.map(lambda r: caida(web(r)), repos)) if m]
     if mal:
         print("No salen, su web no responde: " + ", ".join(mal))
-    repos = preparar_tarjetas([r for r in repos if r["name"] not in mal])
-    if not repos:
-        raise SystemExit("No hay proyectos que mostrar: el README queda como está.")
-    cuando = os.environ.get("ROTATION_DATE")
-    ahora = datetime.fromisoformat(cuando).replace(tzinfo=timezone.utc) if cuando else datetime.now(timezone.utc)
-    with open(README, encoding="utf-8") as f:
-        texto = f.read()
-    if INICIO not in texto or FIN not in texto:
-        raise SystemExit("Faltan los marcadores PROJECTS en README.md")
-    antes, cambio = en_pantalla(texto)
-    a_mano = os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch" and not os.environ.get("REFRESCAR", "").strip()
+    repos = [r for r in repos if r["name"] not in mal]
     reciente = cambio and ahora - cambio < timedelta(hours=HORAS_MINIMAS)
     if reciente and not a_mano and set(antes) <= {r["name"] for r in repos}:
+        preparar_tarjetas([r for r in repos if r["name"] == refrescar])
         print(f"Siguen las mismas: cambiaron hace menos de {HORAS_MINIMAS} h.")
         return
-    sale = elegir(repos, ahora, antes)
+    estrenos = {r["name"] for r in repos if not dibujada(r)}
+    repos = preparar_tarjetas(repos)
+    if not repos:
+        raise SystemExit("No hay proyectos que mostrar: el README queda como está.")
+    sale = elegir(repos, ahora, antes, estrenos)
     bloque = f"{INICIO}\n<!-- Cambio: {ahora.isoformat(timespec='minutes')} -->\n{cuadricula(sale)}\n{FIN}"
     nuevo = re.sub(re.escape(INICIO) + ".*?" + re.escape(FIN), lambda _: bloque, texto, count=1, flags=re.S)
     with open(README, "w", encoding="utf-8", newline="\n") as f:

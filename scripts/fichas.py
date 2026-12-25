@@ -15,6 +15,8 @@ FICHAS = {
     "hostal-aguilar": ("Hostal Aguilar", "Reservas por WhatsApp", "#3a3163"),
     "jireh-pasteleria": ("JIRÉH Pastelería", "Arma tu torta en vivo", "#6a3a22"),
     "kasa-nord": ("Kasa Nord", "Inmobiliaria en Lima", "#6b5a45"),
+    "konoha-ramen-sushi": ("Konoha", "Carta de ramen y sushi", "#755d4d"),
+    "lomos-libres": ("Lomos Libres", "Carta de lomos saltados", "#0c2c74"),
     "PlatosYa": ("PlatosYa", "Pedidos para restaurantes", "#7d2f1c"),
     "shekinah-shawarma": ("Shekináh Shawarma", "Carta de un local de shawarmas", "#7a1f1f"),
     "simple-yoga-elite": ("Simple Yoga Elite", "Estudio de yoga boutique", "#574a2c"),
