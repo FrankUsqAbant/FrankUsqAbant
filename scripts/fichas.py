@@ -1,5 +1,9 @@
 """Nombre, frase y color de tela de cada proyecto."""
 
+from __future__ import annotations
+
+import re
+
 # Color de la tela y frase corta. Un repo nuevo no necesita estar aquí:
 # el color sale de su captura y la frase, de su descripción.
 FICHAS = {
@@ -23,3 +27,16 @@ FICHAS = {
     "revista-de-proyectos": ("Revista de Proyectos", "Mis proyectos, para hojear", "#1d4f4a"),
     "starter-project-eleventy": ("Starter Eleventy", "Plantilla para sitios rápidos", "#3a4a86"),
 }
+
+
+def ficha_nueva(nombre: str, descripcion: str | None) -> tuple[str, str]:
+    """Título y frase de un repo que no está arriba: salen de su descripción «Nombre — frase. Detalle»."""
+    titulo, guion, frase = re.sub(r"\s+–\s+", " — ", descripcion or "").partition(" — ")
+    if not guion:
+        titulo, frase = "", titulo.rsplit(" · ", 1)[-1]
+    titulo = titulo.strip()
+    if not 0 < len(titulo) <= 32:
+        palabras = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", re.sub(r"[-_]+", " ", nombre)).split()
+        titulo = " ".join(p[0].upper() + p[1:] for p in palabras) or nombre
+    frase = re.split(r"[:.](?=\s|$)|\s·\s", frase, maxsplit=1)[0].strip(" .,;:")
+    return titulo, frase or "Proyecto web"

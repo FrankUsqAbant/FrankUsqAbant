@@ -9,8 +9,9 @@
 - Un repo creado en los últimos 14 días sale siempre primero (uno por cambio).
 - Un repo nuevo entra solo: basta con que sea público y tenga homepage (Website).
   Usa su captura si existe (`frank-abanto/proyectos/<repo>.webp`, `docs/preview.webp`…);
-  si no, Chrome le toma la foto a su web.
-- Si la web de un proyecto está caída, no sale.
+  si no, Chrome le toma la foto a su web. Su título y su frase salen de la descripción
+  («Nombre — frase. Detalle»), salvo que estén en `fichas.py`.
+- Si la web de un proyecto está caída, no sale. Si algo más falla, el README queda como está.
 - La tarjeta se dibuja una sola vez en `assets/cards/` (y `movil/`); rotar solo cambia el README.
   Si una web cambió: Actions > Update featured projects > Run workflow, y escribe el
   nombre del repo en "refrescar" para tomarle una foto nueva.
@@ -27,11 +28,12 @@ import shutil
 import socket
 import subprocess
 import tempfile
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
 
-from fichas import FICHAS
+from fichas import FICHAS, ficha_nueva
 
 USUARIO = "FrankUsqAbant"
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -43,6 +45,8 @@ INICIO, FIN = "<!-- PROJECTS:START -->", "<!-- PROJECTS:END -->"
 DE_PORTAFOLIO, DEL_RESTO = 4, 2
 HORAS_MINIMAS = 3
 DIAS_NUEVO = 14
+# Si entran muchos proyectos nuevos a la vez, pasado este tiempo los demás esperan al próximo cambio.
+SEGUNDOS_FOTOS = 60
 # El perfil, el sitio viejo, el sitio principal y la tarjeta ya tienen su propio enlace.
 EXCLUIDOS = {"frankusqabant", "abanto.dev", "frank-abanto", "frankusqabant.github.io"}
 
@@ -56,11 +60,22 @@ def pedir(url: str, api: bool = False) -> bytes:
         return r.read()
 
 
+def mis_repos() -> list[dict]:
+    """GitHub a veces no responde a la primera: tres intentos antes de rendirse."""
+    for espera in (0, 5, 20):
+        time.sleep(espera)
+        try:
+            return json.loads(pedir(f"https://api.github.com/users/{USUARIO}/repos?type=owner&per_page=100", api=True))
+        except Exception as e:
+            error = e
+    raise SystemExit(f"GitHub no responde ({error}): el README queda como está.")
+
+
 def web(repo: dict) -> str | None:
     url = (repo.get("homepage") or "").strip()
     if url and not url.startswith(("http://", "https://")):
         url = "https://" + url
-    return url if "." in urllib.parse.urlparse(url).netloc else None
+    return url if "." in urllib.parse.urlparse(url).netloc and not re.search(r"\s", url) else None
 
 
 def caida(url: str) -> bool:
@@ -101,13 +116,14 @@ def foto(url: str) -> bytes | None:
     chrome = shutil.which("google-chrome") or shutil.which("chromium")
     if not chrome:
         return None
-    with tempfile.TemporaryDirectory() as carpeta:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as carpeta:
         salida = os.path.join(carpeta, "foto.png")
         try:
             subprocess.run(
+                # Con movimiento reducido la web muestra su estado final, no una animación a medias.
                 [chrome, "--headless=new", "--no-sandbox", "--hide-scrollbars", "--window-size=1200,750",
-                 "--virtual-time-budget=9000", f"--user-data-dir={carpeta}/perfil", f"--screenshot={salida}", url],
-                timeout=60, check=True, capture_output=True,
+                 "--force-prefers-reduced-motion", "--virtual-time-budget=9000", f"--user-data-dir={carpeta}/perfil", f"--screenshot={salida}", url],
+                timeout=45, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
             )
             from PIL import Image, ImageStat
 
@@ -122,39 +138,57 @@ def foto(url: str) -> bytes | None:
 
 
 def titulo(repo: dict) -> str:
-    if repo["name"] in FICHAS:
-        return FICHAS[repo["name"]][0]
-    return repo["name"].replace("-", " ").replace("_", " ").title()
+    return (FICHAS.get(repo["name"]) or ficha_nueva(repo["name"], repo.get("description")))[0]
 
 
-def preparar_tarjeta(repo: dict) -> bool:
-    destinos = [os.path.join(RAIZ, TARJETAS, sub, repo["name"] + ".svg") for sub in ("", "movil")]
-    refrescar = os.environ.get("REFRESCAR", "").strip() == repo["name"]
-    lista = all(map(os.path.isfile, destinos))
-    if lista and not refrescar:
-        return True
-    imagen = (refrescar and foto(web(repo))) or captura(repo["name"]) or foto(web(repo))
-    if not imagen:
-        return lista
-    try:
-        from tarjetas import MOVIL, NORMAL, tarjeta
+def archivos(repo: dict) -> list[str]:
+    return [os.path.join(RAIZ, TARJETAS, sub, repo["name"] + ".svg") for sub in ("", "movil")]
 
-        dibujos = [tarjeta(repo["name"], titulo(repo), repo.get("description") or "", imagen, m) for m in (NORMAL, MOVIL)]
-    except Exception as e:  # una tarjeta que falla no debe frenar la rotación
-        print(f"Sin tarjeta para {repo['name']}: {e}")
-        return lista
-    for destino, svg in zip(destinos, dibujos):
-        os.makedirs(os.path.dirname(destino), exist_ok=True)
-        with open(destino, "w", encoding="utf-8", newline="\n") as f:
+
+def dibujada(repo: dict) -> bool:
+    return all(map(os.path.isfile, archivos(repo)))
+
+
+def dibujar(repo: dict, imagen: bytes) -> None:
+    from tarjetas import MOVIL, NORMAL, tarjeta
+
+    dibujos = [tarjeta(repo["name"], titulo(repo), repo.get("description") or "", imagen, m) for m in (NORMAL, MOVIL)]
+    for archivo, svg in zip(archivos(repo), dibujos):
+        os.makedirs(os.path.dirname(archivo), exist_ok=True)
+        with open(archivo, "w", encoding="utf-8", newline="\n") as f:
             f.write(svg)
-    return True
+
+
+def preparar_tarjetas(repos: list[dict]) -> list[dict]:
+    """Dibuja las que faltan y devuelve los proyectos que ya tienen la suya. Una que falla no frena a las demás."""
+    refrescar = os.environ.get("REFRESCAR", "").strip()
+    faltan = [r for r in repos if r["name"] == refrescar or not dibujada(r)]
+    limite = time.monotonic() + SEGUNDOS_FOTOS
+
+    def imagen(repo: dict) -> bytes | None:
+        try:
+            if time.monotonic() < limite:
+                return (repo["name"] == refrescar and foto(web(repo))) or captura(repo["name"]) or foto(web(repo))
+        except Exception as e:
+            print(f"Sin foto de {repo['name']}: {e}")
+        return None
+
+    with ThreadPoolExecutor(4) as varios:
+        imagenes = list(varios.map(imagen, faltan))
+    for repo, datos in zip(faltan, imagenes):
+        try:
+            if datos:
+                dibujar(repo, datos)
+        except Exception as e:
+            print(f"Sin tarjeta para {repo['name']}: {e}")
+    return [r for r in repos if dibujada(r)]
 
 
 def en_pantalla(texto: str) -> tuple[list[str], datetime | None]:
     """Los proyectos que muestra el README, en orden, y cuándo entraron."""
     bloque = texto[texto.index(INICIO):texto.index(FIN)]
     nombres = [n for n in re.findall(r"/cards/movil/([\w.-]+)\.svg", bloque) if n != "codigo"]
-    cambio = re.search(r"<!-- Cambio: (\S+) -->", bloque)
+    cambio = re.search(r"<!-- Cambio: (\d{4}-\d\d-\d\dT\d\d:\d\d\+00:00) -->", bloque)
     return nombres, datetime.fromisoformat(cambio[1]) if cambio else None
 
 
@@ -201,16 +235,15 @@ def cuadricula(repos: list[dict]) -> str:
 
 
 def main() -> None:
-    datos = json.loads(pedir(f"https://api.github.com/users/{USUARIO}/repos?type=owner&per_page=100", api=True))
     repos = [
-        r for r in datos
+        r for r in mis_repos()
         if not (r["fork"] or r["archived"] or r["private"]) and r["name"].lower() not in EXCLUIDOS and web(r)
     ]
     with ThreadPoolExecutor(8) as varios:
         mal = [r["name"] for r, m in zip(repos, varios.map(lambda r: caida(web(r)), repos)) if m]
     if mal:
         print("No salen, su web no responde: " + ", ".join(mal))
-    repos = [r for r in repos if r["name"] not in mal and preparar_tarjeta(r)]
+    repos = preparar_tarjetas([r for r in repos if r["name"] not in mal])
     if not repos:
         raise SystemExit("No hay proyectos que mostrar: el README queda como está.")
     cuando = os.environ.get("ROTATION_DATE")
