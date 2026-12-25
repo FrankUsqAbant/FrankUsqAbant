@@ -8,20 +8,24 @@
 - Un repo nuevo entra solo: basta con que sea público y tenga homepage (Website).
   Usa su captura si existe (`frank-abanto/proyectos/<repo>.webp`, `docs/preview.webp`…);
   si no, Chrome le toma la foto a su web.
-- La tarjeta se dibuja una sola vez en `assets/cards/`; rotar solo cambia el README.
+- Si la web de un proyecto está caída, ese turno no sale.
+- La tarjeta se dibuja una sola vez en `assets/cards/` (y `movil/`); rotar solo cambia el README.
   Si una web cambió: Actions > Update featured projects > Run workflow, y escribe el
   nombre del repo en "refrescar" para tomarle una foto nueva.
 """
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 import html
 import json
 import os
 import re
 import shutil
+import socket
 import subprocess
 import tempfile
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -31,6 +35,8 @@ USUARIO = "FrankUsqAbant"
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 README = os.path.join(RAIZ, "README.md")
 TARJETAS = "assets/cards"
+# Directo al archivo: pasar por github.com añade una redirección y tarda el triple.
+RAW = f"https://raw.githubusercontent.com/{USUARIO}/{USUARIO}/main/assets"
 INICIO, FIN = "<!-- PROJECTS:START -->", "<!-- PROJECTS:END -->"
 DE_PORTAFOLIO, DEL_RESTO = 4, 2
 HORAS_POR_TURNO = 6
@@ -53,6 +59,23 @@ def web(repo: dict) -> str | None:
     if url and not url.startswith(("http://", "https://")):
         url = "https://" + url
     return url if "." in urllib.parse.urlparse(url).netloc else None
+
+
+def caida(url: str) -> bool:
+    """Solo si responde claramente mal dos veces: no existe o da error del servidor."""
+    for _ in range(2):
+        try:
+            pedir(url)
+            return False
+        except urllib.error.HTTPError as e:
+            if e.code not in (404, 410) and e.code < 500:
+                return False
+        except urllib.error.URLError as e:
+            if not isinstance(e.reason, socket.gaierror):
+                return False
+        except Exception:
+            return False
+    return True
 
 
 def captura(nombre: str) -> bytes | None:
@@ -103,23 +126,25 @@ def titulo(repo: dict) -> str:
 
 
 def preparar_tarjeta(repo: dict) -> bool:
-    destino = os.path.join(RAIZ, TARJETAS, repo["name"] + ".svg")
+    destinos = [os.path.join(RAIZ, TARJETAS, sub, repo["name"] + ".svg") for sub in ("", "movil")]
     refrescar = os.environ.get("REFRESCAR", "").strip() == repo["name"]
-    if os.path.isfile(destino) and not refrescar:
+    lista = all(map(os.path.isfile, destinos))
+    if lista and not refrescar:
         return True
     imagen = (refrescar and foto(web(repo))) or captura(repo["name"]) or foto(web(repo))
     if not imagen:
-        return os.path.isfile(destino)
+        return lista
     try:
-        from tarjetas import tarjeta
+        from tarjetas import MOVIL, NORMAL, tarjeta
 
-        svg = tarjeta(repo["name"], titulo(repo), repo.get("description") or "", imagen)
+        dibujos = [tarjeta(repo["name"], titulo(repo), repo.get("description") or "", imagen, m) for m in (NORMAL, MOVIL)]
     except Exception as e:  # una tarjeta que falla no debe frenar la rotación
         print(f"Sin tarjeta para {repo['name']}: {e}")
-        return False
-    os.makedirs(os.path.dirname(destino), exist_ok=True)
-    with open(destino, "w", encoding="utf-8", newline="\n") as f:
-        f.write(svg)
+        return lista
+    for destino, svg in zip(destinos, dibujos):
+        os.makedirs(os.path.dirname(destino), exist_ok=True)
+        with open(destino, "w", encoding="utf-8", newline="\n") as f:
+            f.write(svg)
     return True
 
 
@@ -147,15 +172,24 @@ def elegir(repos: list[dict], ahora: datetime) -> list[dict]:
     return sale[:total]
 
 
+def enlace(destino: str, archivo: str, alto: int, alt: str) -> str:
+    """Media fila. En pantalla ancha lleva su medida exacta: así la página no salta al cargar."""
+    normal, movil = f"{RAW}/{archivo.format('')}", f"{RAW}/{archivo.format('movil/')}"
+    return (
+        f'<a href="{html.escape(destino)}"><picture><source media="(max-width: 767px)" srcset="{movil}">'
+        f'<source media="(min-width: 1300px)" srcset="{normal}" width="415" height="{alto}">'
+        f'<img src="{normal}" width="49.9%" align="top" alt="{html.escape(alt)}"></picture></a>'
+    )
+
+
 def cuadricula(repos: list[dict]) -> str:
+    """Dos tarjetas por fila y, colgando de cada una, el hilo que lleva a su código."""
     filas = []
     for i in range(0, len(repos), 2):
-        filas.append("\n".join(
-            f'<a href="{html.escape(web(r))}"><img src="{TARJETAS}/{r["name"]}.svg" width="49.2%" alt="{html.escape(titulo(r))}"></a>'
-            for r in repos[i:i + 2]
-        ))
-    codigo = " · ".join(f'<a href="{r["html_url"]}">{html.escape(titulo(r))}</a>' for r in repos)
-    return '<p align="center">\n' + "\n".join(filas) + f"\n</p>\n<p align=\"center\"><sub>Código: {codigo}</sub></p>"
+        par = repos[i:i + 2]
+        filas.append("".join(enlace(web(r), "cards/{}" + r["name"] + ".svg", 344, titulo(r)) for r in par))
+        filas.append("".join(enlace(r["html_url"], "cards/{}codigo.svg", 66, "Ver el código de " + titulo(r)) for r in par))
+    return '<p align="center">\n' + "<br>\n".join(filas) + "\n</p>"
 
 
 def main() -> None:
@@ -164,7 +198,11 @@ def main() -> None:
         r for r in datos
         if not (r["fork"] or r["archived"] or r["private"]) and r["name"].lower() not in EXCLUIDOS and web(r)
     ]
-    repos = [r for r in repos if preparar_tarjeta(r)]
+    with ThreadPoolExecutor(8) as varios:
+        mal = [r["name"] for r, m in zip(repos, varios.map(lambda r: caida(web(r)), repos)) if m]
+    if mal:
+        print("Fuera por este turno, su web no responde: " + ", ".join(mal))
+    repos = [r for r in repos if r["name"] not in mal and preparar_tarjeta(r)]
     if not repos:
         raise SystemExit("No hay proyectos que mostrar: el README queda como está.")
     cuando = os.environ.get("ROTATION_DATE")

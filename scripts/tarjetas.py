@@ -11,8 +11,7 @@ import io
 import os
 import re
 
-from fontTools.pens.svgPathPen import SVGPathPen
-from fontTools.pens.transformPen import TransformPen
+from fontTools.pens.basePen import BasePen
 from fontTools.ttLib import TTFont
 from PIL import Image
 
@@ -23,8 +22,12 @@ FUENTES = {
     "recta": TTFont(os.path.join(AQUI, "assets/fuentes/instrument-serif-400.woff2")),
     "cursiva": TTFont(os.path.join(AQUI, "assets/fuentes/instrument-serif-400-italic.woff2")),
 }
-ANCHO, ALTO = 472, 396
+ANCHO, MARGEN = 472, 3
 MAX_TEXTO = 428
+
+# La versión de celular lleva letras más grandes, corte más grueso y una foto más ligera.
+NORMAL = {"alto": 396, "foto": (560, 336), "titulo": (39, 334), "frase": (30, 370), "corte": (9, 5), "costura": ("2.2", "9 6")}
+MOVIL = {"alto": 412, "foto": (420, 252), "titulo": (49, 337), "frase": (37, 381), "corte": (14, 8), "costura": ("3.4", "14 9")}
 
 # Altura visible de la captura (de 750) cuando el corte normal deja algo a medias.
 CORTE = {"chavez-originals": 698, "cascanuez": 698, "artesano-barra-cevichera": 703}
@@ -40,16 +43,46 @@ def ancho(cual: str, texto: str, tam: float) -> float:
     return sum(f["hmtx"][_glifo(f, c)][0] for c in texto if _glifo(f, c)) * tam / f["head"].unitsPerEm
 
 
-def trazo(cual: str, texto: str, x: float, y: float, tam: float) -> str:
+class Pluma(BasePen):
+    """Trazos relativos y en enteros: las letras repetidas quedan iguales y al comprimir pesan la mitad."""
+
+    def __init__(self, glifos):
+        super().__init__(glifos)
+        self.d, self.x, self.p, self.inicio = "", 0, (0, 0), (0, 0)
+
+    def _pasos(self, orden, *puntos):
+        fin = [(round(a), round(b)) for a, b in puntos]
+        self.d += orden + " ".join(f"{a - self.p[0]} {b - self.p[1]}" for a, b in fin).replace(" -", "-")
+        self.p = fin[-1]
+
+    def _moveTo(self, p):
+        self.p = self.inicio = (round(p[0]), round(p[1]))
+        self.d += f"M{self.p[0] + self.x} {self.p[1]}"
+
+    def _lineTo(self, p):
+        self._pasos("l", p)
+
+    def _qCurveToOne(self, a, b):
+        self._pasos("q", a, b)
+
+    def _curveToOne(self, a, b, c):
+        self._pasos("c", a, b, c)
+
+    def _closePath(self):
+        self.d += "z"
+        self.p = self.inicio
+
+
+def trazo(cual: str, texto: str, x: float, y: float, tam: float, color: str) -> str:
     f = FUENTES[cual]
     glifos, k = f.getGlyphSet(), tam / f["head"].unitsPerEm
-    pluma = SVGPathPen(glifos, ntos=lambda v: f"{v:.1f}".rstrip("0").rstrip("."))
+    pluma = Pluma(glifos)
     for c in texto:
         g = _glifo(f, c)
         if g:
-            glifos[g].draw(TransformPen(pluma, (k, 0, 0, -k, x, y)))
-            x += f["hmtx"][g][0] * k
-    return pluma.getCommands()
+            glifos[g].draw(pluma)
+            pluma.x += f["hmtx"][g][0]
+    return f'<path fill="{color}" transform="translate({x} {y}) scale({k:.5f} {-k:.5f})" d="{pluma.d}"/>'
 
 
 def recortar(cual: str, texto: str, tam: float) -> str:
@@ -63,7 +96,7 @@ def recortar(cual: str, texto: str, tam: float) -> str:
     return " ".join(palabras).rstrip(",.;:") + "…"
 
 
-def zigzag(w: float, h: float, paso: float = 9, d: float = 5) -> str:
+def zigzag(w: float, h: float, paso: float, d: float) -> str:
     nx, ny = round((w - 2 * d) / paso), round((h - 2 * d) / paso)
     sx, sy = (w - 2 * d) / nx / 2, (h - 2 * d) / ny / 2
     return (
@@ -92,21 +125,22 @@ def ficha(nombre: str, titulo: str, descripcion: str, im: Image.Image) -> tuple[
     return titulo, frase[0].upper() + frase[1:], color_de(im)
 
 
-def tarjeta(nombre: str, titulo: str, descripcion: str, imagen: bytes) -> str:
+def tarjeta(nombre: str, titulo: str, descripcion: str, imagen: bytes, m: dict = NORMAL) -> str:
     im = Image.open(io.BytesIO(imagen)).convert("RGB")
     titulo, frase, color = ficha(nombre, titulo, descripcion, im)
     w, h = im.size
     alto = min(h, w * CORTE.get(nombre, 720) / 1200)
     lado = (w - alto / 0.6) / 2
-    im = im.crop((int(lado), 0, int(w - lado), int(alto))).resize((640, 384), Image.LANCZOS)
+    im = im.crop((int(lado), 0, int(w - lado), int(alto))).resize(m["foto"], Image.LANCZOS)
     b = io.BytesIO()
     im.save(b, "WEBP", quality=56, method=6)
     foto = base64.b64encode(b.getvalue()).decode()
-    titulo, frase = recortar("recta", titulo, 39), recortar("cursiva", frase, 30)
-    borde = zigzag(ANCHO, ALTO)
+    (tt, yt), (tf, yf), (grueso, puntada), alto = m["titulo"], m["frase"], m["costura"], m["alto"]
+    titulo, frase = recortar("recta", titulo, tt), recortar("cursiva", frase, tf)
+    borde = zigzag(ANCHO, alto, *m["corte"])
     nombre_alt = html.escape(f"{titulo}: {frase}", quote=True)
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {ANCHO} {ALTO}" width="{ANCHO}" height="{ALTO}" role="img" aria-label="{nombre_alt}">'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{-MARGEN} 0 {ANCHO + 2 * MARGEN} {alto}" width="{ANCHO + 2 * MARGEN}" height="{alto}" role="img" aria-label="{nombre_alt}">'
         '<defs><pattern id="t" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 1h2M2 3h2" stroke="#fff" stroke-opacity=".05"/><path d="M1 2v2M3 0v2" stroke="#000" stroke-opacity=".2"/></pattern>'
         '<clipPath id="c"><rect x="22" y="22" width="428" height="257" rx="3"/></clipPath>'
         '<linearGradient id="l" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".13"/><stop offset=".6" stop-color="#000" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".34"/></linearGradient>'
@@ -114,7 +148,6 @@ def tarjeta(nombre: str, titulo: str, descripcion: str, imagen: bytes) -> str:
         "<style>.k{animation:k .8s ease-out both}@keyframes k{from{opacity:0}}@media(prefers-reduced-motion:reduce){.k{animation:none}}</style><g class=\"k\">"
         f'<use href="#b" fill="{color}"/><use href="#b" fill="url(#l)"/><use href="#b" fill="url(#t)"/>'
         f'<image href="data:image/webp;base64,{foto}" x="22" y="22" width="428" height="257" preserveAspectRatio="none" clip-path="url(#c)"/>'
-        '<rect x="15" y="15" width="442" height="271" rx="5" fill="none" stroke="#f4f2ee" stroke-width="2.2" stroke-dasharray="9 6" stroke-linecap="round"/>'
-        f'<path fill="#f4f2ee" d="{trazo("recta", titulo, 22, 334, 39)}"/>'
-        f'<path fill="#e6ded1" d="{trazo("cursiva", frase, 22, 370, 30)}"/></g></svg>\n'
+        f'<rect x="15" y="15" width="442" height="271" rx="5" fill="none" stroke="#f4f2ee" stroke-width="{grueso}" stroke-dasharray="{puntada}" stroke-linecap="round"/>'
+        + trazo("recta", titulo, 22, yt, tt, "#f4f2ee") + trazo("cursiva", frase, 22, yf, tf, "#e6ded1") + "</g></svg>\n"
     )

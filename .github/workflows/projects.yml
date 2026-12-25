@@ -22,7 +22,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       # Solo hacen falta para dibujar la tarjeta de un proyecto nuevo.
       - name: Librerías de las tarjetas
@@ -45,4 +45,5 @@ jobs:
             exit 0
           fi
           git commit -m "Actualiza proyectos del README [skip ci]"
+          git pull --rebase --quiet
           git push
