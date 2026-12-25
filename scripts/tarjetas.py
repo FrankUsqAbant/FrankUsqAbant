@@ -29,8 +29,17 @@ MAX_TEXTO = 428
 NORMAL = {"alto": 396, "foto": (560, 336), "titulo": (39, 334), "frase": (30, 370), "corte": (9, 5), "costura": ("2.2", "9 6")}
 MOVIL = {"alto": 412, "foto": (420, 252), "titulo": (49, 337), "frase": (37, 381), "corte": (14, 8), "costura": ("3.4", "14 9")}
 
-# Altura visible de la captura (de 750) cuando el corte normal deja algo a medias.
-CORTE = {"chavez-originals": 698, "cascanuez": 698, "artesano-barra-cevichera": 703}
+# Franja de la captura que se ve (en una captura de 1200 x 750): el borde no corta botones ni textos.
+CORTE = {
+    "artesano-barra-cevichera": (0, 703),
+    "astro-sitio-web": (25, 720),
+    "aurea-dental": (0, 680),
+    "cascanuez": (0, 698),
+    "chavez-originals": (0, 698),
+    "parallax": (28, 748),
+    "Proyecto-Library": (22, 742),
+    "starter-project-eleventy": (0, 673),
+}
 
 
 def _glifo(fuente, letra):
@@ -129,9 +138,9 @@ def tarjeta(nombre: str, titulo: str, descripcion: str, imagen: bytes, m: dict =
     im = Image.open(io.BytesIO(imagen)).convert("RGB")
     titulo, frase, color = ficha(nombre, titulo, descripcion, im)
     w, h = im.size
-    alto = min(h, w * CORTE.get(nombre, 720) / 1200)
-    lado = (w - alto / 0.6) / 2
-    im = im.crop((int(lado), 0, int(w - lado), int(alto))).resize(m["foto"], Image.LANCZOS)
+    arriba, abajo = (min(h, w * y / 1200) for y in CORTE.get(nombre, (0, 720)))
+    lado = (w - (abajo - arriba) / 0.6) / 2
+    im = im.crop((int(lado), int(arriba), int(w - lado), int(abajo))).resize(m["foto"], Image.LANCZOS)
     b = io.BytesIO()
     im.save(b, "WEBP", quality=56, method=6)
     foto = base64.b64encode(b.getvalue()).decode()
