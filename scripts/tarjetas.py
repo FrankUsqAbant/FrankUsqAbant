@@ -98,9 +98,9 @@ def tarjeta(nombre: str, titulo: str, descripcion: str, imagen: bytes) -> str:
     w, h = im.size
     alto = min(h, w * CORTE.get(nombre, 720) / 1200)
     lado = (w - alto / 0.6) / 2
-    im = im.crop((int(lado), 0, int(w - lado), int(alto))).resize((760, 456), Image.LANCZOS)
+    im = im.crop((int(lado), 0, int(w - lado), int(alto))).resize((640, 384), Image.LANCZOS)
     b = io.BytesIO()
-    im.save(b, "WEBP", quality=66, method=6)
+    im.save(b, "WEBP", quality=56, method=6)
     foto = base64.b64encode(b.getvalue()).decode()
     titulo, frase = recortar("recta", titulo, 39), recortar("cursiva", frase, 30)
     borde = zigzag(ANCHO, ALTO)
@@ -111,9 +111,10 @@ def tarjeta(nombre: str, titulo: str, descripcion: str, imagen: bytes) -> str:
         '<clipPath id="c"><rect x="22" y="22" width="428" height="257" rx="3"/></clipPath>'
         '<linearGradient id="l" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".13"/><stop offset=".6" stop-color="#000" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".34"/></linearGradient>'
         f'<path id="b" d="{borde}"/></defs>'
+        "<style>.k{animation:k .8s ease-out both}@keyframes k{from{opacity:0}}@media(prefers-reduced-motion:reduce){.k{animation:none}}</style><g class=\"k\">"
         f'<use href="#b" fill="{color}"/><use href="#b" fill="url(#l)"/><use href="#b" fill="url(#t)"/>'
         f'<image href="data:image/webp;base64,{foto}" x="22" y="22" width="428" height="257" preserveAspectRatio="none" clip-path="url(#c)"/>'
         '<rect x="15" y="15" width="442" height="271" rx="5" fill="none" stroke="#f4f2ee" stroke-width="2.2" stroke-dasharray="9 6" stroke-linecap="round"/>'
         f'<path fill="#f4f2ee" d="{trazo("recta", titulo, 22, 334, 39)}"/>'
-        f'<path fill="#e6ded1" d="{trazo("cursiva", frase, 22, 370, 30)}"/></svg>\n'
+        f'<path fill="#e6ded1" d="{trazo("cursiva", frase, 22, 370, 30)}"/></g></svg>\n'
     )
