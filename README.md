@@ -34,13 +34,8 @@ Los textos de las imágenes están en su `alt`.
 <br>
 
 <picture>
-  <source media="(max-width: 767px)" srcset="assets/perfil/titulo-hilos-movil.svg">
-  <img src="assets/perfil/titulo-hilos.svg" width="100%" alt="Mis hilos: tecnologías">
-</picture>
-
-<picture>
   <source media="(max-width: 767px)" srcset="assets/perfil/hilos-movil.svg">
-  <img src="assets/perfil/hilos.svg" width="100%" alt="Interfaz: React, Next.js, Astro, Tailwind. Lenguajes: TypeScript, JavaScript, Python. Datos: Supabase, Node.js, PostgreSQL, SQLite. Automatización: n8n, Gemini, GitHub Actions.">
+  <img src="assets/perfil/hilos.svg" width="100%" alt="Mis hilos. Interfaz: React, Next.js, Astro, Tailwind. Lenguajes: TypeScript, JavaScript, Python. Datos: Supabase, Node.js, PostgreSQL, SQLite. Automatización: n8n, Gemini, GitHub Actions.">
 </picture>
 
 <br><br>
@@ -50,11 +45,4 @@ Los textos de las imágenes están en su `alt`.
   <img src="assets/perfil/titulo-redes.svg" width="100%" alt="Hablemos">
 </picture>
 
-<p align="center">
-<a href="https://frank-abanto.pages.dev/"><img src="assets/perfil/etiqueta-sitio.svg" width="32.3%" alt="Mi web"></a>
-<a href="https://frank-abanto.pages.dev/tarjeta"><img src="assets/perfil/etiqueta-contacto.svg" width="32.3%" alt="Mi tarjeta"></a>
-<a href="https://www.linkedin.com/in/frankabanto"><img src="assets/perfil/etiqueta-linkedin.svg" width="32.3%" alt="LinkedIn"></a>
-<a href="https://www.instagram.com/abanto.dev"><img src="assets/perfil/etiqueta-instagram.svg" width="32.3%" alt="Instagram"></a>
-<a href="https://www.youtube.com/@abantofrank12"><img src="assets/perfil/etiqueta-youtube.svg" width="32.3%" alt="YouTube"></a>
-<a href="https://x.com/FrankUsqAbanto"><img src="assets/perfil/etiqueta-x.svg" width="32.3%" alt="X"></a>
-</p>
+<p align="center"><a href="https://frank-abanto.pages.dev/"><img src="assets/perfil/parche-sitio.svg" width="33.33%" align="top" alt="Mi web"></a><a href="https://frank-abanto.pages.dev/tarjeta"><img src="assets/perfil/parche-contacto.svg" width="33.33%" align="top" alt="Mi tarjeta"></a><a href="https://www.linkedin.com/in/frankabanto"><img src="assets/perfil/parche-linkedin.svg" width="33.33%" align="top" alt="LinkedIn"></a><br><a href="https://www.instagram.com/abanto.dev"><img src="assets/perfil/parche-instagram.svg" width="33.33%" align="top" alt="Instagram"></a><a href="https://www.youtube.com/@abantofrank12"><img src="assets/perfil/parche-youtube.svg" width="33.33%" align="top" alt="YouTube"></a><a href="https://x.com/FrankUsqAbanto"><img src="assets/perfil/parche-x.svg" width="33.33%" align="top" alt="X"></a></p>
