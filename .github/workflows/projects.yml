@@ -2,8 +2,12 @@ name: Update featured projects
 
 on:
   schedule:
-    - cron: "0 12 * * *"
+    - cron: "17 0,6,12,18 * * *"
   workflow_dispatch:
+    inputs:
+      refrescar:
+        description: Repo al que tomarle una foto nueva (opcional)
+        required: false
 
 concurrency:
   group: projects-readme
@@ -15,14 +19,20 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 2
+    timeout-minutes: 5
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # Solo hacen falta para dibujar la tarjeta de un proyecto nuevo.
+      - name: Librerías de las tarjetas
+        continue-on-error: true
+        run: python3 -m pip install --quiet --break-system-packages fonttools brotli pillow
+
       - name: Update projects section
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REFRESCAR: ${{ inputs.refrescar }}
         run: python3 scripts/update_featured_projects.py
 
       - name: Commit if changed
