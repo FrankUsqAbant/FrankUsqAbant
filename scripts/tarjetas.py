@@ -37,7 +37,6 @@ CORTE = {
     "chavez-originals": (0, 698),
     "lomos-libres": (8, 728),
     "parallax": (28, 748),
-    "Proyecto-Library": (22, 742),
     "starter-project-eleventy": (0, 673),
 }
 
