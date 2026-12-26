@@ -25,7 +25,6 @@ FICHAS = {
     "pagina-taller-maquetacion": ("Portafolio CV", "Práctica sin frameworks", "#2b4a5e"),
     "parallax": ("Marvel Parallax", "Práctica de animación al bajar", "#6b1a1a"),
     "PokeAPI": ("Pokédex", "Práctica con los 151 de Kanto", "#7c2a2a"),
-    "Proyecto-Library": ("Read is to Think", "Práctica: biblioteca de clásicos", "#4b3a78"),
     "revista-de-proyectos": ("Revista de Proyectos", "Mis proyectos, para hojear", "#1d4f4a"),
     "starter-project-eleventy": ("Starter Eleventy", "Plantilla para sitios rápidos", "#3a4a86"),
 }
